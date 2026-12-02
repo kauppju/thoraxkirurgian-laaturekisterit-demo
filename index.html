@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thoraxkirurgian laaturekisterit – raportointiprototyypit</title>
+<style>
+:root{--ink:#17343c;--muted:#5e737b;--teal:#08747b;--line:#dce7e5;--bg:#f4f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(20px,calc((100% - 1000px)/2));font-size:18px;font-weight:800;letter-spacing:-.02em}
+main{width:min(1000px,100%);margin:55px auto;padding:0 20px 65px}
+h1{font-size:clamp(27px,4vw,39px);letter-spacing:-.04em;margin:9px 0 6px}p{color:var(--muted);margin:0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0 35px}
+a.card{display:block;text-decoration:none;color:inherit;background:white;border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:0 10px 27px #112d3410;transition:box-shadow .15s,border-color .15s}
+a.card:hover,a.card:focus{border-color:var(--teal);box-shadow:0 12px 30px #112d3424}
+h2{font-size:23px;margin:0 0 8px}a.card p{min-height:75px;font-size:14px}a.card strong{color:var(--teal);font-size:14px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.tabs span{background:#e3f1ee;border-radius:99px;padding:6px 10px;color:#176267;font-size:12px;font-weight:700}
+.notice{border-left:3px solid #ae8b4c;padding:11px 14px;background:#fff9ed;color:#70582e;font-size:13px;border-radius:3px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:18px;color:var(--muted);font-size:12px}
+@media(max-width:680px){main{margin:30px auto}.grid{grid-template-columns:1fr}a.card p{min-height:0}}
+</style></head><body><header>Thoraxkirurgian laaturekisterit</header><main>
+<div class="eyebrow">Yhteinen raportointidemo</div>
+<h1>Thoraxkirurgian laaturekisterit</h1>
+<p>Ruokatorvi- ja keuhkokirurgian vakioraportoinnin yhteinen kehitysympäristö.</p>
+<div class="tabs"><span>Toiminta</span><span>Turvallisuus</span><span>Ennuste</span><span>Onkologinen laatu</span></div>
+<div class="grid">
+<a class="card" href="./esofagus/"><h2>Ruokatorvikirurgia</h2><p>Syöpäkirurgia, benigni kirurgia ja endoskopia. Tautikohtaiset komplikaatiot, elossaolo ja ensimmäinen reinterventio.</p><strong>Avaa raportointi →</strong></a>
+<a class="card" href="./keuhko/"><h2>Keuhkokirurgia</h2><p>Toimenpidemäärät, VATS, robotti ja avoin kirurgia, konversiot, turvallisuus, ennuste ja onkologinen peruslaatu.</p><strong>Avaa raportointi →</strong></a>
+</div>
+<div class="notice"><strong>Synteettinen demo.</strong> Ei oikeita potilastietoja, eikä yhteyttä potilastietojärjestelmiin. Tulokset esittävät käyttöliittymän ja laskennan toimintaa, eivät minkään yksikön toteutuneita tuloksia.</div>
+<footer>Tämä projekti sisältää vain raporttien suunnittelumallit. Varsinaiset rekisterit ja tuotantoraportointi toteutetaan erikseen. Kaikki muutokset tehdään samaan versionhallittuun projektiin.</footer>
+</main></body></html>

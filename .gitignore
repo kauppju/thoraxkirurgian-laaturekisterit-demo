@@ -1,0 +1,8 @@
+# Local, generated or sensitive files
+.DS_Store
+*.log
+.env
+.env.*
+node_modules/
+__pycache__/
+*.csv

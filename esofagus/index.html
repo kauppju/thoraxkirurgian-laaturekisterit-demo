@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+
+<html lang="fi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Ruokatorvikirurgia · Thoraxkirurgian laaturekisterit</title>
+<style>
+
+:root{--ink:#16313b;--muted:#617781;--paper:#f4f7f6;--card:#fff;--line:#dbe5e4;--teal:#08747b;--teal2:#19a0a2;--tealbg:#e0f2ef;--blue:#1458a6;--amber:#91600d;--shadow:0 10px 32px rgba(12,48,55,.055);--r:15px}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;background:var(--paper);color:var(--ink);font:14px/1.48 Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+button,select{font:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:25;background:rgba(250,252,251,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
+.top-inner{max-width:1550px;margin:auto;padding:12px 26px;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:16px;font-weight:850;letter-spacing:-.025em;line-height:1.15}.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:0;margin-top:3px}
+.tag{margin-left:auto;border:1px solid #dfbd77;background:#fff7e7;color:#785518;font-size:11px;font-weight:750;padding:7px 10px;border-radius:9px;white-space:nowrap}
+main{width:min(1500px,100%);margin:auto;padding:18px 26px 55px}
+h1,h2,h3,h4,p{margin:0 0 10px}h1{font-size:31px;letter-spacing:-.04em;line-height:1.13}h2{font-size:20px;letter-spacing:-.025em}h3{font-size:15px}h4{font-size:12px}a{color:var(--teal)}
+.eyebrow{color:var(--teal);font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}.intro{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:6px 0 18px}
+.lead{font-size:13px;color:var(--muted);max-width:870px;margin:0}
+.notice{background:#fff9eb;border:1px solid #efdfbf;border-radius:12px;padding:12px 15px;color:#655024;margin:17px 0;font-size:12px}
+.toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:14px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:13px}
+.field{flex:1 1 143px;min-width:125px;max-width:245px}.field.wide{flex-basis:225px;max-width:320px}.field>label{display:block;color:#56717b;font-size:10px;font-weight:850;letter-spacing:.025em;margin-bottom:5px}.field select{width:100%;min-height:36px;border:1px solid #ccd9d6;border-radius:8px;background:white;color:#193640;padding:7px 8px}.field select:focus,button:focus-visible{outline:2px solid var(--teal2);outline-offset:2px}
+.field[hidden],.reportpanel[hidden],.hidden{display:none!important}
+.action{border:1px solid #cddcda;background:#fff;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--ink)}.action.primary{background:#086970;color:white;border-color:#086970}.actions{display:flex;gap:7px;margin-left:auto;align-items:end;flex-wrap:wrap}
+.tabs{display:flex;gap:5px;overflow:auto;padding:0 0 12px;margin:17px 0 6px;border-bottom:1px solid var(--line)}.tab{padding:10px 13px;border:0;border-radius:10px;background:transparent;color:#60727d;font-size:12px;font-weight:750;white-space:nowrap}.tab.active{background:#064c52;color:white}
+.scope{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 0 12px}
+.scope b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}.card{grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:15px;min-width:0}.card.wide{grid-column:span 8}.card.half{grid-column:span 6}.card.full{grid-column:1/-1}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}.kpis.six{grid-template-columns:repeat(6,minmax(0,1fr))}.kpis .card{grid-column:auto}.kpi{font-size:31px;line-height:1.1;font-weight:850;letter-spacing:-.035em;margin:7px 0}.card p.small,.small{font-size:11px;color:var(--muted)}
+.card .sub{font-size:11px;color:var(--muted);margin:0 0 15px}.statline{display:flex;gap:12px;align-items:baseline;justify-content:space-between;border-top:1px solid #edf1ef;padding:8px 0;font-size:12px}.statline strong{font-size:13px;font-variant-numeric:tabular-nums}
+.barlist{display:grid;gap:10px}.barrow{display:grid;grid-template-columns:minmax(120px,1.3fr) minmax(65px,2.2fr) minmax(73px,.65fr);align-items:center;gap:9px;font-size:11px}.barrow .lbl{line-height:1.25}.track{height:10px;background:#eaf0ee;border-radius:9px;overflow:hidden}.fill{height:100%;background:var(--teal);border-radius:9px}.barrow .val{font-variant-numeric:tabular-nums;text-align:right;font-weight:750}
+.barrow.muted .fill{background:#c6d3d1}.pill{display:inline-block;background:#eaf5f3;color:#13636b;border-radius:99px;font-size:10px;font-weight:760;padding:3px 7px}.pill.warn{background:#fff1d4;color:#805a13}
+.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 5px;font-size:11px}.swatch{display:inline-block;width:17px;height:3px;vertical-align:middle;margin-right:5px;border-radius:3px}
+.canvas{width:100%;height:330px;display:block}.chartwrap{min-width:0;position:relative}.at-risk{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:10px}.at-risk th,.at-risk td{padding:6px 5px;text-align:right;border-top:1px solid #ebf0ee;font-variant-numeric:tabular-nums}.at-risk th:first-child,.at-risk td:first-child{text-align:left}.at-risk th{color:var(--muted);font-weight:750}
+.tablewrap{overflow:auto;max-width:100%}.data{width:100%;border-collapse:collapse;font-size:12px}.data th,.data td{border-bottom:1px solid #eaf0ed;text-align:left;padding:10px 9px;vertical-align:top}.data th{font-size:11px;background:#f2f6f4;color:#516975}.data td.num,.data th.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{padding:11px 12px;border-left:3px solid #b8a06e;background:#fffbf3;color:#745c30;font-size:11px;margin-top:12px}.info{background:#eff8f6;border:1px solid #d2e9e4;border-radius:10px;padding:10px 12px;font-size:12px;color:#305c5c}
+.summaryrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.summaryrow h3{margin:0}.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.controls select{padding:7px 8px;border:1px solid #ccd9d6;border-radius:8px;background:white;min-width:140px}
+.empty{border:1px dashed #afc9c5;border-radius:9px;padding:25px;text-align:center;color:#607780;background:#fbfdfd}
+details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 17px;margin-top:13px}summary{cursor:pointer;font-size:13px;font-weight:800}
+.quality-profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin:8px 0 10px}.quality-item{border:1px solid #e3ebe8;border-radius:10px;background:#f9fbfa;padding:10px 11px;min-width:0}.quality-item .metric-name{font-size:11px;font-weight:750;min-height:30px;color:#506b74}.quality-item .metric-number{font-size:20px;font-weight:850;margin:2px 0 4px}.quality-item .metric-source{font-size:10px;color:#6c7c82}.quality-item .metric-denom{font-size:10px;color:#596f78}.compact-safety{width:100%;border-collapse:collapse}.compact-safety td,.compact-safety th{padding:9px;border-bottom:1px solid #eaf0ed;vertical-align:top;text-align:left}.compact-safety th{background:#f2f6f4;color:#54717b}.mini-metrics{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:11px}.mini-metrics span{white-space:nowrap}.quality-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.quality-head select{padding:7px 8px;border:1px solid #cbdad7;border-radius:7px;background:white;max-width:100%}
+.footer{margin:17px 0 0;color:var(--muted);font-size:11px}
+.comparegrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.compbox{padding:12px;background:#f7faf9;border:1px solid #e5eeeb;border-radius:10px}.compbox strong{display:block;margin-bottom:4px;font-size:14px}
+input[type="number"]{width:100%;min-height:36px;border:1px solid #ccd9d6;border-radius:8px;background:white;color:#193640;padding:7px 8px;font:inherit}.field.mini-field{max-width:135px;min-width:104px;flex-basis:105px}.toolbar:not(.show-advanced) .field.advanced{display:none!important}.assurance{display:flex;justify-content:space-between;gap:15px;align-items:center;background:#eef7f4;border:1px solid #cae5de;border-radius:12px;padding:14px 17px;margin:12px 0 15px;font-size:12px;color:#285d54}.assurance strong{color:#155248}.assurance-sub{max-width:240px;color:#47736a;font-size:11px}.assurance-status{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:12px}.assurance-status span{color:var(--muted)}.status-mini{font-size:11px;color:var(--muted)}.data td,.data th{font-variant-numeric:tabular-nums}.data td small{color:var(--muted)}.data .warntext{color:#8c5b1b}.pill.source{border-radius:5px;background:#edf1f0;color:#49646a}.metric-meta{font-size:10px;line-height:1.5;color:#617781}.compbox .small{line-height:1.4}.barrow{grid-template-columns:minmax(150px,1.7fr) minmax(70px,1.5fr) minmax(110px,1.1fr)}
+@media(max-width:1080px){.kpis.five,.kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card.wide{grid-column:span 6}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.comparegrid{grid-template-columns:1fr}}
+@media(max-width:680px){main{padding:18px 13px 50px}.top-inner{padding:11px 13px}.tag{margin-left:0}.intro{display:block}.field{max-width:none;flex:1 1 145px}.actions{width:100%;margin-left:0}.card,.card.wide,.card.half{grid-column:1/-1}.kpis{grid-template-columns:1fr 1fr}.assurance{display:block}.assurance-sub{margin-top:5px}.kpi{font-size:24px}.barrow{grid-template-columns:minmax(94px,1.4fr) minmax(50px,1.5fr) 75px;gap:5px}.canvas{height:270px}.at-risk{font-size:9px}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}.card{padding:14px}}
+@media print{.top{position:static}.toolbar,.actions,.tabs,details{display:none}.reportpanel[hidden]{display:none}.card{break-inside:avoid}body{background:#fff}main{padding:12px}}
+
+/* Reports v3: pääraportit ensimmäisellä näytöllä, lisäerittelyt suljettavissa. */
+.slim-note{color:var(--muted);font-size:11px;line-height:1.5;margin:8px 0 12px}
+.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.details-grid > article{grid-column:auto}
+.details-grid > article.full{grid-column:1/-1}
+.metriccell{white-space:nowrap;vertical-align:middle}.metriccell small{display:block;color:var(--muted);font-size:10px;margin-top:1px}
+.card .kpi{font-size:28px;margin:4px 0}.card h3{margin-bottom:7px}
+.reportpanel > details{margin:12px 0}
+@media(max-width:1250px){.kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.details-grid{grid-template-columns:1fr}.kpis.six,.kpis.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis.six,.kpis.five{grid-template-columns:repeat(2,minmax(0,1fr))}.card .kpi{font-size:23px}}
+
+/* V6: intentionally concise proposal to avoid AI/Dataroom dependency */
+main{max-width:1340px;padding-top:25px}
+.top-inner{max-width:1340px}
+.lead{max-width:900px;font-size:14px}
+.notice{margin:12px 0 16px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card h3{font-size:13px;color:#415962}
+.kpi{font-size:29px}
+.tabs{gap:10px;margin-top:14px}
+.tab{padding:12px 18px;font-size:13px}
+.card.compact{grid-column:span 6}
+.card.full{grid-column:1/-1}
+.tight-table .data td,.tight-table .data th{padding:9px 11px}
+.section-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:5px 0 14px;flex-wrap:wrap}
+.section-top strong{font-size:15px}
+.section-top select{padding:9px 10px;border:1px solid #cbdad7;border-radius:8px;background:white;min-width:220px;max-width:100%}
+.report-cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.mini-callout{border:1px solid #d8e7e2;border-radius:10px;background:#f3f9f7;color:#476a68;padding:12px 14px;font-size:12px}
+.facts{font-size:11px;color:#657983;margin-top:10px}
+.data .data-note{font-size:10px;color:#617781;display:block;margin-top:3px}
+.wide-only{grid-column:span 12}
+.quality-tag{display:inline-block;background:#e8f2f0;color:#186c67;font-size:10px;font-weight:800;border-radius:6px;padding:4px 7px}
+.success-min{background:#eef7f4;border:1px solid #cfe6de;border-radius:12px;padding:14px 17px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;margin:16px 0;font-size:12px;color:#305b54}
+.success-min strong{display:block;font-size:14px;margin-bottom:5px}
+.selectors{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.smallcaps{font-size:11px;color:#59737a;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.collapse-info{margin-top:12px}
+.collapse-info summary{color:#325a58}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card.compact{grid-column:span 12}}
+@media(max-width:660px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.section-top select{width:100%}.success-min{display:block}.tabs{gap:5px}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+
+/* v7: one compact activity view, disease-specific safety, grouped KM */
+:root{--ink:#18313a;--teal:#0c7376;--paper:#f4f7f6;--line:#dce7e4;--muted:#637b83}
+main{max-width:1390px}
+.slogan{font-size:12px;color:var(--muted);margin:5px 0 0}
+.minifilters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.filterextra{border:1px solid var(--line);border-radius:12px;background:#fbfdfc;padding:12px;margin:0 0 13px}
+.filterextra[hidden]{display:none}
+.filterextra .field{max-width:220px;flex:1 1 145px}
+.filterextra p{margin:10px 0 0;font-size:11px;color:var(--muted)}
+.topline{display:flex;justify-content:space-between;align-items:start;gap:15px;flex-wrap:wrap}
+.topline .mini{font-size:12px;color:var(--muted);max-width:610px}
+.km-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:0 0 13px}
+.km-controls .field{max-width:260px}
+.km-controls .field[hidden]{display:none!important}
+.data-chip{font-size:11px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:#486772;background:#f7fbf9}
+.chart-board{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:16px;align-items:start}
+.chart-board .canvas{height:345px}
+.side-summary{background:#f5faf8;border:1px solid #d7e8e2;border-radius:11px;padding:13px;font-size:12px;line-height:1.55}
+.side-summary strong{display:block;font-size:13px;margin:0 0 8px}
+.side-summary p{font-size:11px;margin:8px 0;color:#456b67}
+.legend-item{display:inline-flex;gap:5px;align-items:center;margin-right:10px;white-space:nowrap}
+.legend-item .swatch{width:14px;height:4px}
+.metrics-mini{font-size:11px;color:#526d73;margin:9px 0 0}
+.table-flat{border-collapse:collapse;width:100%;font-size:12px}
+.table-flat th,.table-flat td{padding:10px 12px;border-bottom:1px solid #e8f0ee;text-align:left}
+.table-flat th{background:#f1f7f5;color:#546d75;font-size:11px}
+.table-flat td.num,.table-flat th.num{text-align:right;font-variant-numeric:tabular-nums}
+.signal{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:11px;color:#5a737a;margin:6px 0 11px}
+.signal strong{color:var(--ink)}
+.tabs{margin:13px 0 8px}
+.tab{font-size:13px}
+.card{padding:16px}
+.card.full{grid-column:1/-1}
+.card h3{font-size:15px;color:var(--ink)}
+.safety-head{display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:12px}
+.safety-head .field{min-width:240px;max-width:340px}
+.inline-notice{border-left:3px solid #9abcaa;padding:8px 11px;background:#f2f8f5;font-size:11px;color:#4c6c64;margin-top:10px}
+.extra-table{margin-top:11px}
+.extra-table summary{font-size:12px}
+.page-foot{font-size:11px;color:var(--muted);padding:18px 0 15px}
+.checkboxline{font-size:12px;display:flex;align-items:center;gap:7px;margin:8px 0}
+.metricline{padding:5px 0;border-bottom:1px solid #e2ece7}
+.statusline{margin:12px 0 7px;font-size:12px;color:#426a63}
+@media(max-width:1050px){.chart-board{grid-template-columns:1fr}.side-summary{max-width:none}}
+@media(max-width:720px){.km-controls .field{max-width:none}.chart-board .canvas{height:300px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.filterextra,.filtermore,#export,.actions,.tabs,.checkboxline{display:none!important}}
+#benignCifSummary{display:block;padding:9px 13px;margin:0 0 12px;line-height:1.55;background:#f7fbf9;border:1px solid #dbe8e4;border-radius:9px;color:#355c59}
+#benignMethodHelp{margin:0 0 12px}
+</style>
+<style>
+/* 20.11.2026: tarkoituksella suppea vakioraportointi. */
+.meeting-principle{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px}
+.meeting-principle span{border:1px solid #d3e6df;background:#f7fbf9;padding:5px 10px;border-radius:8px;font-weight:700;font-size:11px;color:#315f5b}
+.meeting-note{background:#eef7f3;border:1px solid #cfe3dc;border-radius:12px;padding:13px 16px;margin:12px 0;font-size:12px;color:#315b53}
+.meeting-note strong{color:#164b47}
+.toolbar .field.hide-for-meeting,.toolbar .action.hide-for-meeting{display:none!important}
+#extraFilters,#advanced{display:none!important}
+.chart-board{grid-template-columns:1fr!important}
+.side-summary{display:none!important}
+.card.wide-flex{grid-column:1/-1}
+.reportpanel h2{font-size:20px}
+.reportpanel h3{font-size:14px}
+@media(max-width:700px){.meeting-principle{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#benignDxField,#benignICDField{display:none!important}
+</style></head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand">Thoraxkirurgian laaturekisterit<small>Ruokatorvikirurgia · raportointiprototyyppi</small></div><div class="tag">SYNTEETTINEN DEMO</div></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">PALAVERIVERSIO · RAKENNE PERUSTUU REPORTS V10:EEN</div><h1>Ruokatorvikirurgian vakioraportointi</h1><p class="lead">Neljä yhteistä raporttiotsikkoa. Perusmittarit toimivat ilman AI Dataroomia; yksityiskohtaiset rajaukset ja ristiintaulukoinnit jätetään AI-kyselyihin.</p></div></div>
+<div class="notice">SYNTEETTINEN DEMO. Kaikki luvut ja potilastapahtumat ovat keksittyjä. Nykyiset rekisterikentät, suunnitellut lisäykset sekä PAD-/kuolintietoriippuvuudet on erotettava ennen tuotantototeutusta. Raportointi ei edellytä AI:n laskemia tuloksia.</div>
+<div aria-label="Perusrajaukset" class="toolbar">
+<div class="field"><label for="fromYear">Toimenpidevuosi alkaen</label><select id="fromYear"><option value="">Kaikki</option></select></div>
+<div class="field"><label for="toYear">Toimenpidevuosi asti</label><select id="toYear"><option value="">Kaikki</option></select></div>
+<div class="field hide-for-meeting"><label for="agePreset">Ikä toimenpidepäivänä</label><select id="agePreset"><option value="">Kaikki</option><option value="0-64">Alle 65</option><option value="65-74">65–74</option><option value="75+">≥75</option></select></div>
+<div class="field"><label for="icd">ICD-10-diagnoosi</label><select id="icd"><option value="">Kaikki</option></select></div>
+<div class="field"><label for="procedure">Toimenpidetyyppi</label><select id="procedure"><option value="">Kaikki</option></select></div>
+<div class="field hide-for-meeting"><label for="hospital">Sairaala / hoitoyksikkö</label><select id="hospital"><option value="">Kaikki yksiköt</option></select></div>
+<div class="field"><label for="approachFilter">Leikkaustapa</label><select id="approachFilter"><option value="">Kaikki</option></select></div>
+<div class="actions"><button aria-expanded="false" class="action filtermore hide-for-meeting" id="moreFilters">Lisäsuodattimet</button><button class="action" id="clear">Tyhjennä</button><button class="action primary" id="export">Vie raportti CSV</button></div>
+</div>
+<div class="filterextra" hidden="" id="extraFilters">
+<div class="minifilters">
+<div class="field"><label for="diagnosisGroup">Diagnoosiryhmä</label><select id="diagnosisGroup"><option value="">Kaikki</option></select></div>
+<div class="field" hidden="" id="histologyField"><label for="histologyFilter">Histologia (syöpä)</label><select id="histologyFilter"><option value="">Kaikki</option></select></div>
+<div class="field" hidden="" id="stageField"><label for="stageFilter">Kliininen stage (syöpä)</label><select id="stageFilter"><option value="">Kaikki</option><option>I</option><option>II</option><option>III</option><option>IV</option><option value="missing">Puuttuu</option></select></div>
+<div class="field"><label for="surgeon">Operatööri</label><select id="surgeon"><option value="">Koko tiimi</option></select></div>
+<div class="field"><label for="cciFilter">CCI</label><select id="cciFilter"><option value="">Kaikki</option><option value="0-2">0–2</option><option value="3-4">3–4</option><option value="5+">≥5</option><option value="missing">Puuttuu</option></select></div>
+<div class="field"><label for="asaFilter">ASA</label><select id="asaFilter"><option value="">Kaikki</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="missing">Puuttuu</option></select></div>
+<div class="field"><label for="cdFilter">Clavien–Dindo</label><select id="cdFilter"><option value="">Kaikki</option><option value="severe">≥III (CD &gt;II)</option><option value="critical">≥IV</option><option value="low">0–II</option><option value="missing">Puuttuu</option></select></div>
+</div>
+<p id="dataCoverage">CCI ja ASA ovat valinnaisia; puuttuva tieto ei tarkoita normaalia arvoa. CD on leikkauksen jälkeinen muuttuja, joten sen mukaan rajatut elossaolokäyrät ovat kuvailevia.</p>
+</div>
+<div class="signal"><span><strong id="globalCount"></strong> · <span id="globalMissing"></span></span><span>Poimintapäivä 20.11.2026 · Rakenteinen laskenta · DEMO</span></div>
+<nav aria-label="Raporttiosiot" class="tabs" role="tablist">
+<button aria-selected="false" class="tab" data-tab="activity" role="tab">Toiminta</button>
+<button aria-selected="false" class="tab" data-tab="safety" role="tab">Turvallisuus</button>
+<button aria-selected="true" class="tab active" data-tab="survival" role="tab">Ennuste</button>
+<button aria-selected="false" class="tab" data-tab="oncology" role="tab">Onkologinen laatu</button>
+</nav>
+<div aria-live="polite" class="scope" id="scope"></div>
+<section class="reportpanel" data-panel="activity" hidden="">
+<div class="topline"><div><h2>Toiminta</h2><p class="small">Syöpäkirurgia, benigni kirurgia ja endoskopia yhdessä. Yksi vuositilasto korvaa erilliset toimenpidejakaumasivut.</p></div></div>
+<div class="kpis" id="activityKpis"></div>
+<article class="card full"><h3>Toiminta vuosittain</h3><div class="tablewrap" id="activityYears"></div><details class="extra-table"><summary>Näytä toimenpiteet tarkemmin</summary><div class="tablewrap" id="activityProcedures"></div></details></article>
+</section>
+<section class="reportpanel" data-panel="safety" hidden="">
+<div class="safety-head"><div><h2>Turvallisuus</h2><p class="small">Yhteiset CD-, mortaliteetti- ja hoitoaikamittarit sekä vain toimenpideryhmän kannalta olennaiset komplikaatiot.</p></div><div class="field"><label for="qualityGroup">Toimenpideryhmä</label><select id="qualityGroup"></select></div></div>
+<div class="kpis" id="safetyKpis"></div>
+<article class="card full"><h3>Yhteiset turvallisuusmittarit</h3><div class="tablewrap" id="safetyGeneral"></div></article>
+<article class="card full"><h3>Laatumittarit · nimittäjät ja puuttuvat näkyvissä</h3><div class="tablewrap" id="qualityTable"></div><p class="inline-notice" id="qualityNote"></p></article>
+</section>
+<section class="reportpanel" data-panel="survival">
+<div class="topline"><div><h2 id="survivalTitle">Ennuste</h2><p class="small" id="survivalSubtitle">Syöpäpotilaiden seuranta alkaa indeksileikkauksesta. Koko tiimi oletusnäkymänä.</p></div></div><p class="meeting-note">Syövässä tärkeimmät ennusteryhmät: cStage ja ICD-10 (C15.0 / C15.4 / C15.5). pStage ja ypStage myöhemmin PAD-lähteestä. Benignissä: elossaolo sekä aika ensimmäiseen toimenpidekoodeista tunnistettuun reinterventioon (CIF).</p>
+<div class="km-controls">
+<div class="field"><label for="survivalCohort">Potilasjoukko</label><select id="survivalCohort"><option value="cancer">Syöpäesofagektomia</option><option value="benign">Benigni kirurgia</option><option value="endo">Endoskopia</option></select></div>
+<div class="field" hidden="" id="benignFocusField"><label for="benignFocus">Benigni toimenpide</label><select id="benignFocus"><option value="">Kaikki benignit leikkaukset</option></select></div>
+<div class="field" hidden="" id="benignDxField" style="display:none!important"><label for="benignDx">Benigni diagnoosiryhmä</label><select id="benignDx"><option value="">Kaikki diagnoosiryhmät</option></select></div>
+<div class="field" hidden="" id="benignICDField" style="display:none!important"><label for="benignICD">Benigni ICD-10</label><select id="benignICD"><option value="">Kaikki benignit ICD-10-koodit</option></select></div>
+<div class="field" hidden="" id="benignOutcomeField"><label for="benignOutcome">Benignin ennustemittari</label><select id="benignOutcome"><option value="os">Elossaolo leikkauksesta (KM)</option><option value="firstReint">Ensimmäinen reinterventio (1 − CIF)</option></select></div>
+<div class="field"><label for="groupBy">Vertailtavat ryhmät</label><select id="groupBy"><option value="cstage">Kliininen stage (cStage)</option><option value="icd">ICD-10 / kasvaimen sijainti</option><option value="pstage">pStage · tuleva PAD</option><option value="ypstage">ypStage · tuleva PAD</option><option value="none">Ei ryhmittelyä – koko tiimi</option></select></div>
+<div class="field" hidden="" id="compareField"><label for="compareSet">Näytettävät ICD-10-diagnoosit</label><select id="compareSet"><option value="focus">C15.0 / C15.4 / C15.5</option><option value="all">Kaikki ICD-10-diagnoosit</option></select></div>
+<span class="data-chip" id="groupCoverage"></span>
+</div>
+<p class="inline-notice" hidden="" id="benignMethodHelp">Benignin kirurgian elossaolo ja ensimmäisen reintervention ennuste käyttävät samaa indeksileikkausta, mutta ovat eri mittareita. Reinterventiot perustuvat myöhempiin, indeksioperaatioon liittyviin päivättyihin toimenpidekoodeihin. Kuolema käsitellään kilpailevana tapahtumana, ei tavallisena sensurointina. CD ≥IIIb on vain erillinen 30 vrk:n turvallisuusindikaattori.</p>
+<div class="kpis" id="survivalKpis"></div>
+<div class="signal" hidden="" id="benignCifSummary"></div>
+<article class="card full"><div class="chart-board"><div>
+<canvas aria-label="Usean ryhmän Kaplan–Meier-elossaolokäyrät" class="canvas" id="kmCanvas" role="img"></canvas>
+<div class="legend" id="kmLegend"></div>
+</div><aside class="side-summary"><strong>Mitä verrataan?</strong><div id="explainGrouping"></div><label class="checkboxline"><input checked="False" id="includeMissing" type="checkbox"/> Näytä puuttuvat omana käyränään</label><p id="analysisCaution">Vertailu on kuvaileva, ei riskivakioitu. ICD-10 kertoo sijainnista, mutta ei yksin vaikeusastetta.</p></aside></div>
+<div class="tablewrap"><table class="data"><thead><tr><th>Ryhmä</th><th class="num">Potilaita</th><th class="num" id="eventHeader">Kuolemia</th><th class="num" id="oneYearHeader">1 v KM (95 % LV)</th><th class="num" id="threeYearHeader">3 v KM</th><th class="num" id="fiveYearHeader">5 v KM</th></tr></thead><tbody id="kmResults"></tbody></table></div>
+<details class="extra-table"><summary>Riskissä olevat potilaat (0–5 vuotta)</summary><div class="tablewrap"><table class="at-risk"><thead><tr><th>Ryhmä</th><th>0 v</th><th>1 v</th><th>2 v</th><th>3 v</th><th>4 v</th><th>5 v</th></tr></thead><tbody id="riskRows"></tbody></table></div></details>
+<p class="facts" id="kmNote"></p>
+<details class="extra-table" hidden="" id="repeatEventsInfo"><summary>Jatkokehitys: kaikkien reinterventioiden kertymä</summary><p class="small">Ensimmäisen reintervention todennäköisyys ei kerro uusintatoimenpiteiden kokonaiskuormaa. Sen erillinen mittari on <strong>kumulatiivinen keskimääräinen reinterventiomäärä / indeksipotilas</strong> (mean cumulative function, MCF) ajan funktiona. Yksi potilas voi tuottaa useita tapahtumia. Tämä ei kuulu ensivaiheen minimivaatimukseen; tapahtumakoodien validointi ja seurannan oikea huomiointi tarvitaan ennen käyttöönottoa.</p></details>
+</article>
+</section>
+<section class="reportpanel" data-panel="oncology" hidden="">
+<div class="topline"><div><h2>Onkologinen laatu</h2><p class="small">cStage ja hoitopolku, sekä PAD:n R-status, imusolmukesaanto ja pTNM/ypTNM siinä vaiheessa kun tietolähde on varmistettu.</p></div></div>
+<div class="kpis five" id="oncologyKpis"></div>
+<div class="grid">
+<article class="card half"><h3>cTNM ja kliininen stage</h3><p class="small">Lähtötilanteen levinneisyys: ryhmien määrät ja puuttuvat arvot</p><div class="tablewrap" id="clinicalStageTable"></div></article>
+<article class="card half"><h3>PAD: radikaliteetti, imusolmukkeet, vaste</h3><p class="small">R-status, imusolmukemäärä, histologia ja hoitovaste (tässä synteettistä PAD-dataa)</p><div class="tablewrap" id="pathQualityTable"></div></article>
+<details class="meeting-details" style="grid-column:1 / -1;"><summary>Lisätietoa: neoadjuvanttihoito ja patologisen stagen jakauma (PAD-validointi)</summary><article class="card half"><h3>Hoitopolku</h3><p class="small">Neoadjuvanttihoidon toteutuminen ja tyyppi; vanhoista koodeista ei päätellä puuttuvaa hoitotyyppiä</p><div class="tablewrap" id="treatmentTable"></div></article><article class="card half"><h3>Patologinen TNM · tuleva PAD</h3><p class="small">pStage ja ypStage pidetään erillään. TNM-luokittelun automatiikka edellyttää validoituja sääntöjä.</p><div class="tablewrap" id="pathStageTable"></div></article></details></div>
+<p class="note">TUOTANTOEHTO: Ennen PAD-integraatiota näytetään vain varmennetut kentät ja tietojen kattavuus; pTNM/ypTNM, vaste ja marginaalit eivät saa näyttää todellisilta tuloksilta ilman lähdedataa. Myös eri sairaaloiden koodien on oltava yhteismitalliset.</p>
+</section>
+<details class="collapse-info"><summary>Toteutuksen rajaus ja tietolähteet</summary><p class="small">Tämä ehdotus säilyttää nykyisen rekisterin ikä-, ajanjakso-, diagnoosi-, operatööri- ja CD-suodattimet sekä olemassa olevan Kaplan–Meier-moottorin. Sairaala/hoitoyksikkö, leikkaustapa ja histologia edellyttävät sovittua rekisterikohtaista koodivastaavuutta. Hoitoajat, sairaalaan paluut ja kuolintietojen täydellisyys pitää varmistaa tietolähteittäin ennen tuotantolaskentaa. Lisäykset: cStage- ja ICD-10-ryhmäkäyrät, benignille omat diagnoosi-/ICD-/toimenpidesuodattimet, elossaolo sekä ensimmäisen reintervention CIF ja toimenpidespesifisten komplikaatioiden raportointi. pStage/ypStage ovat myöhemmän PAD-integraation varauksia, eivät nykyisestä rekisteristä tuotettavia tuloksia. cStage muodostetaan vain validoiduilla TNM-säännöillä. Puuttuvaa cStagea ei päätellä virheellisesti.</p><p class="small">Säilytetään nykyiset rekisterin DGE- ja kylusvuodon 0/A/B/C-tallennusarvot ja aiemmat vastauskoodit. Komplikaatioiden raportissa erotetaan potilaat ja tapahtumaluokat. Myöhäinen re-herniaatio ja toimenpidekoodeista tunnistettava ensimmäinen reinterventio edellyttävät linkitettyä toimenpidehistoriaa, validoitua koodilistaa ja suunniteltujen/toiseen sairauteen liittyvien toimenpiteiden poissulkua. Kuolema käsitellään reinterventioanalyysissa kilpailevana tapahtumana. Pelkkä CD-luokitus ei riitä tähän analyysiin.</p><p class="small">Kuolleisuus käyttää kirjattua kuolinpäivää tai hallinnollista elossaolo-oletusta poimintapäivään. Oikean rekisterin kuolintiedon täydellisyys pitää tarkistaa ennen tulosten käyttämistä laatuvertailussa. Rakenteinen CSV-poiminta ja hyväksytyt laskentasäännöt säilytetään riippumattomina AI Dataroomista. Prioriteetti 1: toiminta, CD ≥III/IV, nimetyt komplikaatiot, 30/90 vrk kuolleisuus, hoitoaika ja readmission. Prioriteetti 2: cTNM, PAD, hoitovaste ja ennusteet vain varmennetuista lähteistä.</p></details>
+<div class="page-foot">Thoraxkirurgian laaturekisterit · ruokatorvirekisteri · suppea palaveriversio 20.11.2026 · synteettinen toimiva HTML-prototyyppi · laskentasäännöt ja lähdekentät hyväksyttävä tuotannossa</div>
+</main>
+<script>
+'use strict';
+// v6:n synteettinen aineistogeneraattori; laajennettu ICD-10 ja datan kattavuuden demoa varten.
+let seed=20261115;
+const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const chance=p=>rand()<p; const choose=a=>a[Math.floor(rand()*a.length)]; const chooseWeighted=a=>{let v=rand()*a.reduce((s,x)=>s+x[1],0);for(const [item,w] of a){v-=w;if(v<0)return item}return a.at(-1)[0]};
+const clinicians=['Kirurgi A','Kirurgi B','Kirurgi C','Kirurgi D'];
+const cancerProcedures=['Ivor–Lewis-ruokatorviresektio','McKeown-ruokatorviresektio','Transhiataalinen ruokatorviresektio'];
+const benignProcedures=['Palleatyräoperaatio','Hellerin myotomia','Krikofaryngeaalinen myotomia (Zenkerin divertikkelin leikkaus)','Ruokatorven muutoksen paikallinen poistoleikkaus','Ruokatorviperforaation hoito','Jälkirekonstruktio'];
+const endoProcedures=['Dilataatio','Stentti','POEM','Krikofaryngeaalinen myotomia (Zenkerin divertikkelin leikkaus)','EMR','ESD','RFA','Ruokatorviperforaation hoito'];
+const all=[];
+const REPORT_DATE='2026-11-20';
+const patientProfiles=new Map();
+const monthsAtRisk=(y,m)=>Math.max(.25,(2026-y)*12+11-m);
+function common(kind,i){
+ let year=2018+Math.floor(rand()*9),month=1+Math.floor(rand()*(year===2026?10:12)),day=1+Math.floor(rand()*25);
+ const key=kind+'-potilas-'+(kind==='endo'?i%205:i);
+ let birthY,birthM,birthD;
+ if(patientProfiles.has(key)){({birthY,birthM,birthD}=patientProfiles.get(key));}
+ else {let originalAge=chooseWeighted([[45,1],[55,2],[65,4],[70,6],[75,6],[80,4],[86,2]])+Math.floor(rand()*7)-3;
+  birthY=year-originalAge-(month<=6?1:0);birthM=month<=6?12:1;birthD=12;patientProfiles.set(key,{birthY,birthM,birthD});}
+ let opDate=new Date(Date.UTC(year,month-1,day));
+ let age=year-birthY-((month<birthM||(month===birthM&&day<birthD))?1:0);
+ let approach=kind==='endo'?'Endoskooppinen':chooseWeighted([['Mini-invasiivinen',.57],['Avo',.32],['Konversio avoimeksi',.11]]);
+ return {id:kind+'-'+i,patientId:kind+'-potilas-'+(kind==='endo'?i%205:i),kind,hospital:chooseWeighted([['Yksikkö A',7],['Yksikkö B',3]]),year,month,day,opDate:opDate.toISOString().slice(0,10),age,ageAtOp:age,diagnosisGroup:null,icd:null,surgeon:choose(clinicians),approach,cci:chance(year<2024?.69:.16)?null:Math.floor(rand()*7),asa:chance(year<2024?.46:.15)?null:chooseWeighted([['I',8],['II',47],['III',38],['IV',7]]),ecog:chance(.05)?null:chooseWeighted([[0,5],[1,4],[2,1]]),bmi:17+rand()*19,fev1:48+rand()*60};
+}
+function makeSurgeryOutcomes(p,kind){const cancer=kind==='cancer';const complicationChance=cancer?.37:.18;let any=chance(complicationChance);
+ let cs={conduitRemoval:any&&chance(cancer?.015:.005),leak:any&&chance(cancer?.33:.13),pneumonia:any&&chance(cancer?.47:.18),chyle:any&&chance(cancer?.15:.02),rln:any&&chance(cancer?.16:.10),aspiration:any&&chance(cancer?.22:.12),dgb:any&&chance(cancer?.24:.08),tef:any&&chance(.035),bleed:any&&chance(.10),hernia:any&&chance(cancer?.04:.12),perforation:any&&chance(cancer?.04:.12)};
+ // Optionaalinen puuttuva tieto: 'null' ei ole sama kuin 'ei komplikaatiota'.
+ Object.keys(cs).forEach(k=>{if(chance(.04))cs[k]=null});
+ let maxCD=any?chooseWeighted([['I',10],['II',29],['IIIa',25],['IIIb',21],['IVa',10],['IVb',4],['V',1]]):'0';
+ p.cd=chance(.035)?null:maxCD; p.comp=cs; p.readmission=chance(.07)?null:(any?chance(.19):chance(.045));
+ p.losDays=chance(.045)?null:Math.max(1,Math.round((cancer?11:4)+(any?8:0)+rand()*(cancer?12:6)));
+ p.icuDays=chance(.12)?null:(cancer?Math.round(rand()*4+(any?2:0)):any?Math.round(rand()*2):0);
+ p.leakManagement=cs.leak===null?null:(cs.leak?chooseWeighted([['Konservatiivinen hoito (radiologinen lekaasi)',4],['Endoskooppinen hoito',4],['Uusintaleikkaus',2],['Conduitin poisto',.4]]):'Ei');
+ p.dge=cs.dgb===null?null:(cs.dgb?chooseWeighted([['A',5],['B',3],['C',1]]):'0'); p.chyleGrade=cs.chyle===null?null:(cs.chyle?chooseWeighted([['A',4],['B',3],['C',1]]):'0');
+ p.rlnSide=cs.rln===null?null:(cs.rln?chooseWeighted([['Unilateraalinen',8],['Bilateraalinen',1]]):'Ei pareesia');
+ p.aspGrade=cs.aspiration===null?null:(cs.aspiration?choose(['A','B','C','D']):'0');
+ if(p.leakManagement==='Conduitin poisto')cs.conduitRemoval=true;
+  p.namedCompRecords=Object.values(cs).filter(v=>v===true).length; // eri nimetyt luokat, EI samaa tyyppiä toistavien tapahtumien määrä
+ p.intraop=chance(cancer?.085:.05)?choose(['Merkittävä verenvuoto','Rekonstruktiota vaatinut verisuonivaurio','Konduitin iskemia / perfuusiohäiriö','Vaurion vuoksi tehty suunnittelematon elinresektio','Muu']):'Ei';
+}
+for(let i=0;i<720;i++){
+ const p=common('cancer',i); p.diagnosisGroup='Syöpä';p.icd=chooseWeighted([['C15.0',9],['C15.3',12],['C15.4',23],['C15.5',39],['C15.9',3],['C16.0',14]]);p.procedure=chooseWeighted([[cancerProcedures[0],6],[cancerProcedures[1],2],[cancerProcedures[2],1]]);
+ p.neo=chooseWeighted([['Toteutunut',6],['Keskeytynyt',.7],['Ei annettu',3.3]]); if(chance(.045))p.neo=null;
+ p.neoType=p.neo==='Ei annettu'?'Ei sovellu':(p.neo===null?'Ei tiedossa':chooseWeighted([['Kemoterapia',3.8],['Kemosädehoito',5],['IO-kemoterapia',1],['Ei tiedossa',2.5]]));
+ p.cstage=chance(p.year<2022?.21:.08)?null:chooseWeighted(p.icd==='C15.0'?[['I',8],['II',19],['III',61],['IV',12]]:p.icd==='C15.4'?[['I',10],['II',25],['III',58],['IV',7]]:[['I',18],['II',31],['III',45],['IV',6]]);p.histology=chance(.04)?null:chooseWeighted([['Adenokarsinooma',8],['Levyepiteelikarsinooma',2]]);
+ p.cT=p.cstage===null?null:choose(p.cstage==='I'?['1','1','2']:p.cstage==='II'?['2','3']:p.cstage==='III'?['3','4a']:['4a','4b']);
+ p.cN=p.cstage===null?null:choose(p.cstage==='I'?['0']:p.cstage==='II'?['0','1']:p.cstage==='III'?['1','2']:['2','3']);
+ p.cM=p.cstage===null?null:(p.cstage==='IV'&&chance(.35)?'1':'0');
+ p.rstatus=chance(.07)?null:chooseWeighted([['R0',88],['R1',10],['R2',2]]);p.lymph=chance(.035)?null:chooseWeighted([['2field',6],['Laajennettu 2field',2.5],['3field',1],['Rajoitettu',.4],['Ei sovellu',.1]]); p.nodes=chance(.07)?null:Math.floor(11+rand()*38);p.positiveNodes=p.nodes===null?null:Math.min(p.nodes,Math.floor(rand()*(p.cstage==='I'?2:p.cstage==='II'?5:p.cstage==='III'?9:12)));
+ let stageList=['I','II','III','IV'];let idx=Math.max(0,stageList.indexOf(p.cstage));let shifted=Math.max(0,Math.min(3,idx+(chance(.2)?1:0)-(chance(.31)?1:0)));
+ p.pstage=p.neo==='Ei annettu'&&chance(.93)?stageList[shifted]:null;
+ p.ypstage=p.neo!=='Ei annettu'&&p.neo!==null&&chance(.93)?stageList[Math.max(0,shifted-(chance(.40)?1:0))]:null;
+  let pathStage=p.pstage||p.ypstage;let index=Math.max(0,stageList.indexOf(pathStage));
+  p.pathT=pathStage?(index===0?'1':index===1?choose(['1','2']):index===2?choose(['2','3']):choose(['3','4a'])):null;
+  p.pathN=pathStage?(index===0?'0':index===1?choose(['0','1']):index===2?choose(['1','2']):choose(['2','3'])):null;
+  p.pathM=pathStage?(index===3&&chance(.24)?'1':'0'):null;
+  p.grade=chance(.07)?null:chooseWeighted([['G1',1],['G2',5],['G3',4]]);
+  p.proxMargin=chance(.09)?null:Math.round(rand()*45+5);
+  p.distMargin=chance(.09)?null:Math.round(rand()*60+5);
+  p.crmMargin=chance(.12)?null:Math.round(rand()*16);
+  p.response=p.neo==='Ei annettu'?'Ei sovellu':chance(.12)?null:choose(['Hyvä','Osittainen','Vähäinen']);
+ makeSurgeryOutcomes(p,'cancer');
+ let rate=[.004,.008,.014,.028][idx]*(1+.10*(p.cci||0));let max=monthsAtRisk(p.year,p.month); let deathAt= -Math.log(Math.max(.00001,rand()))/rate;
+ if(chance(.018))deathAt=1+rand()*1.8; const censoredAt=max*(.63+.37*rand());p.followMonths=Math.min(deathAt,censoredAt);p.dead=deathAt<=censoredAt;p.followMonths=Math.max(.05,p.followMonths);p.followDays=Math.round(p.followMonths*30.4375);
+ all.push(p);
+}
+for(let i=0;i<285;i++){
+ const p=common('benign',i);p.procedure=chooseWeighted([[benignProcedures[0],7],[benignProcedures[1],2.7],[benignProcedures[2],1.3],[benignProcedures[3],1.5],[benignProcedures[4],.9],[benignProcedures[5],1.0]]);
+ if(p.procedure===benignProcedures[0]){p.diagnosisGroup='Palleatyrä';p.icd=choose(['K44.9','K44.0']);}
+  else if(p.procedure===benignProcedures[1]){p.diagnosisGroup='Akalasia';p.icd='K22.0';}
+  else if(p.procedure===benignProcedures[2]){p.diagnosisGroup='Divertikkeli';p.icd='K22.5';}
+  else if(p.procedure===benignProcedures[4]){p.diagnosisGroup='Perforaatio';p.icd='K22.3';}
+  else {p.diagnosisGroup='Muu benigni';p.icd=choose(['K22.2','K22.8']);}
+  if(p.procedure===benignProcedures[5])p.approach='Avo'; if(p.procedure===benignProcedures[2])p.approach='Avo';
+ p.herniaType=p.procedure===benignProcedures[0]?chooseWeighted([['Hiatushernia',85],['Synnynnäinen',4],['Traumaattinen',5],['Muu',6]]):'Ei sovellu';
+ p.recon=p.procedure===benignProcedures[5]?choose(['Mahalaukkuputki','Kolon','Ohutsuoli','Roux-Y jejunumrekonstruktio','Mikrovaskulaarinen rekonstruktio']):null;
+ p.anastomosis=p.recon?choose(['Kaula','Thorax']):null;p.jejuno=p.recon?chance(.69):null;
+ p.fund=p.procedure===benignProcedures[0]?choose(['Nissen','Toupet','Dor','Ei']):null;
+ makeSurgeryOutcomes(p,'benign');
+ // Synteettinen benignin seuranta 30/90 vrk:n demonstraatiota varten.
+ // Vuoden 2026 loppuvuoden tapauksissa täysi seuranta ei aina ole vielä mahdollinen.
+ const censusDays=Math.max(0,Math.floor((Date.UTC(2026,10,10)-Date.parse(p.opDate))/86400000));
+ const observedDays=chance(.045)?Math.min(censusDays,10+Math.floor(rand()*100)):censusDays;
+ const deathRisk=p.procedure===benignProcedures[4]?.055:p.procedure===benignProcedures[5]?.035:.004;
+ const deathPlanned=chance(deathRisk),deathDay=deathPlanned?2+Math.floor(rand()*87):Infinity;
+ p.followDays=Math.min(observedDays,deathDay);p.followMonths=p.followDays/30.4375;
+ p.dead=deathPlanned&&deathDay<=observedDays;
+ if(p.dead&&p.cd!==null)p.cd='V';
+ if(!p.dead&&p.cd==='V')p.cd='IVb';
+ all.push(p);
+}
+for(let i=0;i<310;i++){
+ const p=common('endo',i);p.procedure=chooseWeighted([[endoProcedures[0],5],[endoProcedures[1],3],[endoProcedures[2],1],[endoProcedures[3],.9],[endoProcedures[4],1.3],[endoProcedures[5],.8],[endoProcedures[6],1],[endoProcedures[7],.4]]);
+ const diagnoses={Dilataatio:['Striktuura','K22.2'],Stentti:['Syöpä','C15.5'],POEM:['Akalasia','K22.0'],EMR:['Syöpä','C15.5'],ESD:['Syöpä','C15.5'],RFA:['Barrett','K22.7']};
+  if(p.procedure.includes('Zenker')){p.diagnosisGroup='Divertikkeli';p.icd='K22.5';}
+  else if(p.procedure===endoProcedures[7]){p.diagnosisGroup='Perforaatio';p.icd='K22.3';}
+  else {[p.diagnosisGroup,p.icd]=diagnoses[p.procedure]||['Muu benigni','K22.8'];}
+  p.losDays=null;p.icuDays=null;p.readmission=null;
+  p.extra=chance(.065)?choose(endoProcedures.filter(x=>x!==p.procedure)):null;p.endoComp={perforaatio:chance(.025),vuoto:chance(.044),aspiraatio:chance(.013),muu:chance(.014)};
+ for(const k of Object.keys(p.endoComp))if(chance(.03))p.endoComp[k]=null;
+ all.push(p);
+}
+
+// SYNTEETTINEN hallinnollinen seuranta: kuolinpäivä tai kuolleeksi merkitsemätön.
+// Jos kuolinpäivää ei ole kirjattu, potilas OLETETAAN elossa raportin poimintapäivänä.
+const dayMS=86400000;
+const asUTC=x=>Date.parse(x+'T00:00:00Z');
+const dateAfter=(iso,days)=>new Date(asUTC(iso)+Math.max(0,days)*dayMS).toISOString().slice(0,10);
+const diffDays=(from,to)=>Math.floor((asUTC(to)-asUTC(from))/dayMS);
+for(const p of all.filter(x=>x.kind!=='endo')){
+ const censusDays=Math.max(0,diffDays(p.opDate,REPORT_DATE));
+ const follow=Math.max(0,Math.min(Number.isFinite(p.followDays)?p.followDays:0,censusDays));
+ const observedDeath=Boolean(p.dead)&&p.followDays<=censusDays;
+ p.deathDate=observedDeath?dateAfter(p.opDate,follow):null;
+ p.lastVerifiedAliveDate=observedDeath?null:REPORT_DATE;
+ p.vitalStatusSource=observedDeath?'SYNTEETTINEN kuolinpäivä':'OLETETTU elossa raportin poimintapäivänä';
+}
+// Endoskopiassa perusmateriaali sisältää useita käyntejä samalta potilaalta.
+// Yksi potilaskohtainen päättymis- ja statuslähde, joka on kronologisesti mahdollinen.
+const endoByPatient=new Map();
+for(const p of all.filter(x=>x.kind==='endo')){
+ if(!endoByPatient.has(p.patientId))endoByPatient.set(p.patientId,[]);
+ endoByPatient.get(p.patientId).push(p);
+}
+for(const visits of endoByPatient.values()){
+ visits.sort((a,b)=>a.opDate.localeCompare(b.opDate));
+ const lastOp=visits.at(-1).opDate;
+ const available=Math.max(0,diffDays(lastOp,REPORT_DATE));
+ const deathEvent=available>30&&chance(.08);
+ const deathDelay=deathEvent?Math.max(1,Math.floor(rand()*available)):null;
+ const lastVerified=deathEvent?null:REPORT_DATE;
+ const deathDate=deathEvent?dateAfter(lastOp,deathDelay):null;
+ for(const p of visits){
+  p.deathDate=deathDate;p.lastVerifiedAliveDate=lastVerified;
+  p.vitalStatusSource=deathEvent?'SYNTEETTINEN kuolinpäivä':'OLETETTU elossa raportin poimintapäivänä';
+ }
+}
+// Ainoastaan demon tapahtumadata: varsinaisessa rekisterissä nämä haetaan potilaan päivätyistä
+// toimenpidekoodeista. Koodit ovat tarkoituksella DEMO-tunnuksia, EIVÄT NCSP-koodeja.
+// Hyväksytty tapahtuma = linkitetty, samaan leikkauskokonaisuuteen liittyvä, ei suunniteltu
+// uusi operaatio / endoskooppinen hoitotoimenpide / radiologinen interventio.
+const REINT_CODEBOOK={
+ 'DEMO-REOP':'Uusintaleikkaus',
+ 'DEMO-ENDO':'Terapeuttinen endoskopia',
+ 'DEMO-IR':'Radiologinen reinterventio'
+};
+for(const p of all.filter(x=>x.kind==='benign')){
+ p.reintSourceComplete=chance(.935); // puuttuva linkitys erotetaan "ei tapahtumaa" -arvosta
+ p.reinterventionEvents=[];
+ if(!p.reintSourceComplete)continue;
+ const until=p.deathDate||REPORT_DATE,observedDays=Math.max(0,diffDays(p.opDate,until));
+ let baseRate=p.procedure===benignProcedures[0]?.25:p.procedure===benignProcedures[1]?.29:p.procedure===benignProcedures[2]?.24:p.procedure===benignProcedures[3]?.19:p.procedure===benignProcedures[4]?.23:.31;
+ const eligible=observedDays>7&&chance(baseRate);
+ if(eligible){
+  const eventCount=chooseWeighted([[1,65],[2,25],[3,10]]);
+  let prev=0;
+  for(let j=0;j<eventCount;j++){
+   if(observedDays-prev<4)break;
+   const available=observedDays-prev;
+   const step=Math.min(available,Math.max(2,Math.floor((j===0?(chance(.48)?15:170):60)+rand()*Math.min(available,780))));
+   const offset=Math.min(observedDays,prev+step);
+   if(offset<=prev)break;
+   const code=chooseWeighted([['DEMO-REOP',5],['DEMO-ENDO',4],['DEMO-IR',1]]);
+   p.reinterventionEvents.push({date:dateAfter(p.opDate,offset),code,relation:'index-operation',planned:false});
+   prev=offset;
+  }
+ }
+ // Negatiivinen testitapahtuma: myöhempi, asiaan liittymätön toimenpide ei ole reinterventio.
+ if(observedDays>55&&chance(.12))p.reinterventionEvents.push({date:dateAfter(p.opDate,35+Math.floor(rand()*Math.min(130,observedDays-35))),code:'DEMO-OTHER',relation:'other-disease',planned:false});
+ p.reinterventionEvents.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function eligibleReintEvents(p){return (p.reinterventionEvents||[]).filter(e=>Boolean(REINT_CODEBOOK[e.code])&&e.relation==='index-operation'&&!e.planned&&e.date>p.opDate);}
+function firstProcedurePerPatient(arr){
+ const s=[...arr].sort((a,b)=>a.opDate.localeCompare(b.opDate)||a.id.localeCompare(b.id));
+ const seen=new Set();return s.filter(p=>{if(seen.has(p.patientId))return false;seen.add(p.patientId);return true;});
+}
+
+
+
+const $=id=>document.getElementById(id);
+const $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
+function fillOptions(id,items){const target=$(id);for(const it of items){const o=document.createElement('option');o.value=it;o.textContent=it;target.add(o)}}
+const yearOpts=Array.from({length:9},(_,i)=>String(2018+i));
+fillOptions('fromYear',yearOpts);fillOptions('toYear',yearOpts);
+fillOptions('icd',[...new Set(all.map(x=>x.icd).filter(Boolean))].sort());
+fillOptions('diagnosisGroup',[...new Set(all.map(x=>x.diagnosisGroup).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fi')));
+fillOptions('procedure',[...new Set(all.map(x=>x.procedure))].sort((a,b)=>a.localeCompare(b,'fi')));
+fillOptions('surgeon',clinicians);
+fillOptions('hospital',[...new Set(all.map(x=>x.hospital))].sort());
+fillOptions('approachFilter',[...new Set(all.map(x=>x.approach))].sort());
+fillOptions('histologyFilter',[...new Set(all.filter(x=>x.kind==='cancer').map(x=>x.histology).filter(Boolean))].sort());
+fillOptions('benignFocus',benignProcedures);
+fillOptions('benignDx',[...new Set(all.filter(p=>p.kind==='benign').map(p=>p.diagnosisGroup).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fi')));
+fillOptions('benignICD',[...new Set(all.filter(p=>p.kind==='benign').map(p=>p.icd).filter(Boolean))].sort());
+const filterIds=['fromYear','toYear','agePreset','icd','diagnosisGroup','procedure','hospital','approachFilter','histologyFilter','stageFilter','surgeon','cciFilter','asaFilter','cdFilter'];
+function rowPass(p){
+ if($('fromYear').value && p.year<Number($('fromYear').value))return false;
+ if($('toYear').value && p.year>Number($('toYear').value))return false;
+ const age=$('agePreset').value;if(age==='0-64'&&p.age>=65)return false;if(age==='65-74'&&(p.age<65||p.age>74))return false;if(age==='75+'&&p.age<75)return false;
+ if($('icd').value&&p.icd!==$('icd').value)return false;
+ if($('diagnosisGroup').value&&p.diagnosisGroup!==$('diagnosisGroup').value)return false;
+ if($('procedure').value&&p.procedure!==$('procedure').value)return false;
+ if($('surgeon').value&&p.surgeon!==$('surgeon').value)return false;
+ if($('hospital').value&&p.hospital!==$('hospital').value)return false;
+ if($('approachFilter').value&&p.approach!==$('approachFilter').value)return false;
+ if(p.kind==='cancer'){if($('histologyFilter').value&&p.histology!==$('histologyFilter').value)return false;const stage=$('stageFilter').value;if(stage==='missing'?p.cstage!==null:(stage&&p.cstage!==stage))return false;}
+ const cci=$('cciFilter').value;
+ if(cci==='missing'&&p.cci!==null)return false;
+ if(cci&&!['missing'].includes(cci)&&p.cci===null)return false;
+ if(cci==='0-2'&&p.cci>2)return false;
+ if(cci==='3-4'&&(p.cci<3||p.cci>4))return false;
+ if(cci==='5+'&&p.cci<5)return false;
+ const asa=$('asaFilter').value;
+ if(asa==='missing'?p.asa!==null:(asa&&p.asa!==asa))return false;
+ const cd=$('cdFilter').value;
+ if(cd){if(p.kind==='endo')return false;
+  if(cd==='missing'&&p.cd!==null)return false;
+  if(cd==='severe'&&!['IIIa','IIIb','IVa','IVb','V'].includes(p.cd))return false;
+  if(cd==='critical'&&!['IVa','IVb','V'].includes(p.cd))return false;
+  if(cd==='low'&&!['0','I','II'].includes(p.cd))return false;}
+ return true;
+}
+const cases=()=>all.filter(rowPass);
+function fmt(n){return Number(n).toLocaleString('fi-FI')}
+function percent(k,n){return n?((100*k/n).toFixed(1).replace('.',',')+' %'):'—'}
+function shortP(k,n){return n?Math.round(100*k/n)+' %':'—'}
+function countMetric(a,fn,positive=Boolean){const vals=a.map(fn);const ok=vals.filter(x=>x!==null&&x!==undefined);return {k:ok.filter(positive).length,n:ok.length,miss:a.length-ok.length}}
+const isSevere=v=>['IIIa','IIIb','IVa','IVb','V'].includes(v);
+const isIIIbPlus=v=>['IIIb','IVa','IVb','V'].includes(v);
+const isIVPlus=v=>['IVa','IVb','V'].includes(v);
+function medianSafe(vals){const a=vals.filter(v=>Number.isFinite(v)).sort((x,y)=>x-y);return {n:a.length,median:a.length?(a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2):null}}
+function metricText(m){return `${m.k}/${m.n} (${percent(m.k,m.n)}), puuttuu ${m.miss}`}
+function wilson(k,n){if(!n)return null;const z=1.959963984540054,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,m=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return [Math.max(0,c-m),Math.min(1,c+m)]}
+function summaryCard(t,v,s){return `<article class="card"><h3>${t}</h3><div class="kpi">${v}</div><p class="small">${s}</p></article>`}
+function renderKpis(id,values){$(id).innerHTML=values.map(x=>summaryCard(...x)).join('')}
+function firstIndex(a){const ordered=[...a].sort((x,y)=>x.opDate.localeCompare(y.opDate)||x.id.localeCompare(y.id));let seen=new Set();return ordered.filter(x=>{if(seen.has(x.patientId))return false;seen.add(x.patientId);return true})}
+function kmSeries(input){
+ const indexed=firstIndex(input);let records=indexed.map(p=>{const end=p.deathDate||p.lastVerifiedAliveDate;if(!end)return null;const days=diffDays(p.opDate,end);if(days<0)return null;return{t:days/365.25*12,e:Boolean(p.deathDate)}}).filter(Boolean).sort((a,b)=>a.t-b.t);
+ let risk=records.length,S=1,g=0,points=[{t:0,s:1,var:0}],j=0;
+ while(j<records.length){const at=records[j].t;let e=0,c=0;while(j<records.length&&Math.abs(records[j].t-at)<1e-7){records[j].e?e++:c++;j++}
+  if(e&&risk>0){S*=1-e/risk;if(risk>e)g+=e/(risk*(risk-e));points.push({t:at,s:S,var:S*S*g})}risk-=e+c;}
+ const atRisk=[0,12,24,36,48,60].map(m=>records.filter(x=>x.t>=m).length);
+ return{points,atRisk,n:records.length,deaths:records.filter(x=>x.e).length,max:records.length?records[records.length-1].t:0,missing:indexed.length-records.length};
+}
+function kmAt(km,m){if(km.max<m)return null;let v=1;for(const p of km.points){if(p.t>m)break;v=p.s}return v}
+function kmCI(km,m){if(km.max<m)return null;let p=km.points[0];for(const x of km.points){if(x.t>m)break;p=x}const s=p.s;if(!(s>0&&s<1&&p.var>0))return null;const g=p.var/(s*s),z=1.95996398454,se=Math.sqrt(g)/Math.abs(Math.log(s)),ll=Math.log(-Math.log(s));return [Math.exp(-Math.exp(ll+z*se)),Math.exp(-Math.exp(ll-z*se))]}
+function fmtProb(v){return v===null?'—':(100*v).toFixed(1).replace('.',',')+' %'}
+function knownMortality(a,days){const valid=a.filter(p=>{const last=p.deathDate||p.lastVerifiedAliveDate;return last&&(diffDays(p.opDate,last)>=days||Boolean(p.deathDate));});return{k:valid.filter(x=>x.deathDate&&diffDays(x.opDate,x.deathDate)<=days).length,n:valid.length,miss:a.length-valid.length}}
+const colors=['#0a7576','#c18c29','#3c69b7','#9660a3','#65965a','#ad5973','#6b8da5','#4c5f69'];
+const qualityProfiles=[
+ {id:'cancer',kind:'cancer',label:'Syöpäesofagektomia',items:[['Anastomoosilekaasi','leak'],['Pneumonia','pneumonia'],['Kylusvuoto (A–C)','chyle'],['Aspiraatio','aspiration'],['Recurrenspareesi','rln'],['Viivästynyt mahalaukun tyhjeneminen (A–C)','dgb'],['Conduitin poisto','conduitRemoval'],['Ilmatiefisteli','tef']]},
+ {id:'hernia',kind:'benign',proc:benignProcedures[0],label:'Palleatyräkirurgia',items:[['Re-herniaatio (30 vrk)','hernia'],['Perforaatio','perforation'],['Pneumonia','pneumonia'],['Aspiraatio','aspiration']]},
+ {id:'achalasia',kind:'benign',proc:benignProcedures[1],label:'Akalasiakirurgia',items:[['Perforaatio','perforation'],['Pneumonia','pneumonia'],['Aspiraatio','aspiration'],['Re-herniaatio (vain soveltuvin osin)','hernia']]},
+ {id:'zenker',kind:'benign',proc:benignProcedures[2],label:'Zenker',items:[['Verenvuoto','bleed'],['Lekaasi','leak'],['Recurrenspareesi','rln'],['Aspiraatio','aspiration']]},
+ {id:'local',kind:'benign',proc:benignProcedures[3],label:'Paikallinen poisto',items:[['Verenvuoto','bleed'],['Lekaasi','leak'],['Recurrenspareesi','rln'],['Aspiraatio','aspiration']]},
+ {id:'perforation',kind:'benign',proc:benignProcedures[4],label:'Perforaation hoito',items:[['Lekaasi','leak'],['Pneumonia','pneumonia'],['Aspiraatio','aspiration']]},
+ {id:'recon',kind:'benign',proc:benignProcedures[5],label:'Jälkirekonstruktio',items:[['Anastomoosilekaasi','leak'],['Pneumonia','pneumonia'],['Kylusvuoto (A–C)','chyle'],['Aspiraatio','aspiration'],['Recurrenspareesi','rln'],['Viivästynyt mahalaukun tyhjeneminen (A–C)','dgb'],['Conduitin poisto','conduitRemoval'],['Ilmatiefisteli','tef']]},
+ {id:'endo',kind:'endo',label:'Endoskopiat',items:[['Perforaatio','perforaatio'],['Merkittävä vuoto','vuoto'],['Aspiraatio','aspiraatio']]}
+];
+for(const p of qualityProfiles){const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.label;$('qualityGroup').append(opt)}
+function metricFor(a,key,kind){if(key==='cdIII')return countMetric(a,p=>p.cd,isSevere);if(key==='cdIIIb')return countMetric(a,p=>p.cd,isIIIbPlus);if(kind==='endo')return countMetric(a,p=>p.endoComp?.[key]);return countMetric(a,p=>p.comp?.[key])}
+function renderActivity(a){
+ const by={cancer:a.filter(x=>x.kind==='cancer'),benign:a.filter(x=>x.kind==='benign'),endo:a.filter(x=>x.kind==='endo')};
+ renderKpis('activityKpis',[
+ ['Toimenpiteitä',fmt(a.length),'Kaikki kirjaukset, yksi rivi / käynti'],
+ ['Eri potilaita',fmt(new Set(a.map(x=>x.patientId)).size),'Potilas lasketaan kerran kokonaismäärässä'],
+ ['Syöpäleikkauksia',fmt(by.cancer.length),'Syöpäesofagektomiat'],
+ ['Benignit + endoskopia',fmt(by.benign.length+by.endo.length),'Kaikki muut toimenpiteet']]);
+ const years=[...new Set(a.map(p=>p.year))].sort((x,y)=>y-x);
+ const sums=(set,kind)=>set.filter(x=>x.kind===kind).length;
+ $('activityYears').innerHTML=`<table class="table-flat"><thead><tr><th>Vuosi</th><th class="num">Syöpäesofagektomia</th><th class="num">Benigni</th><th class="num">Endoskopia</th><th class="num">Yhteensä</th></tr></thead><tbody>${years.map(y=>{const sub=a.filter(p=>p.year===y);return `<tr><td>${y}</td><td class="num">${sums(sub,'cancer')}</td><td class="num">${sums(sub,'benign')}</td><td class="num">${sums(sub,'endo')}</td><td class="num"><b>${sub.length}</b></td></tr>`}).join('')||'<tr><td colspan="5">Ei havaintoja</td></tr>'}<tr><td><strong>Kaikki</strong></td><td class="num">${by.cancer.length}</td><td class="num">${by.benign.length}</td><td class="num">${by.endo.length}</td><td class="num"><strong>${a.length}</strong></td></tr></tbody></table>`;
+ const procedures=[...new Set(a.map(p=>p.procedure))].sort((a,b)=>a.localeCompare(b,'fi'));
+ $('activityProcedures').innerHTML=`<table class="table-flat"><thead><tr><th>Toimenpide</th><th class="num">n</th></tr></thead><tbody>${procedures.map(name=>`<tr><td>${name}</td><td class="num">${a.filter(p=>p.procedure===name).length}</td></tr>`).join('')||'<tr><td colspan="2">Ei havaintoja</td></tr>'}</tbody></table>`;
+}
+function renderSafety(a){
+ const profile=qualityProfiles.find(p=>p.id===$('qualityGroup').value)||qualityProfiles[0];
+ const sub=a.filter(p=>p.kind===profile.kind&&(!profile.proc||p.procedure===profile.proc));
+ const endo=profile.kind==='endo';const isCancer=profile.id==='cancer'||profile.id==='recon';
+ const m30=knownMortality(sub,30),m90=knownMortality(sub,90);
+ const cd3=countMetric(sub,p=>p.cd,isSevere),cd4=countMetric(sub,p=>p.cd,isIVPlus),cd3b=countMetric(sub,p=>p.cd,isIIIbPlus);
+ const readm=countMetric(sub,p=>p.readmission),los=medianSafe(sub.map(p=>p.losDays)),icu=medianSafe(sub.map(p=>p.icuDays));
+ const primary=profile.items.length?metricFor(sub,profile.items[0][1],profile.kind):null;
+ renderKpis('safetyKpis',[
+ ['Toimenpiteet',fmt(sub.length),`${new Set(sub.map(x=>x.patientId)).size} eri potilasta`],
+ [endo?'CD ≥III (ei kirjattu)':'CD ≥III',endo?'—':percent(cd3.k,cd3.n),endo?'Ei endoskopian CD-lähdettä':metricText(cd3)],
+ [endo?'CD ≥IV (ei kirjattu)':'CD ≥IV',endo?'—':percent(cd4.k,cd4.n),endo?'Ei endoskopian CD-lähdettä':metricText(cd4)],
+ ['90 vrk kuolleisuus',percent(m90.k,m90.n),metricText(m90)]
+ ]);
+ const general=[
+  ['30 vrk kuolleisuus',percent(m30.k,m30.n),`${m30.k}/${m30.n}`,m30.miss],
+  ['90 vrk kuolleisuus',percent(m90.k,m90.n),`${m90.k}/${m90.n}`,m90.miss],
+  ['CD ≥IIIb (benignin reinterventioproksi)',endo?'—':percent(cd3b.k,cd3b.n),endo?'Ei tietolähdettä':`${cd3b.k}/${cd3b.n}`,endo?sub.length:cd3b.miss],
+  ['Sairaalaan paluu (aikaraja varmistettava)',percent(readm.k,readm.n),`${readm.k}/${readm.n}`,readm.miss],
+  ['Hoitoaika sairaalassa, mediaani',los.median===null?'—':`${String(los.median).replace('.',',')} vrk`,`n=${los.n}`,sub.length-los.n],
+  ['Tehohoitoaika, mediaani',icu.median===null?'—':`${String(icu.median).replace('.',',')} vrk`,`n=${icu.n}`,sub.length-icu.n]
+ ];
+ $('safetyGeneral').innerHTML=`<table class="table-flat"><thead><tr><th>Mittari</th><th class="num">Tulos</th><th class="num">Osoittaja / nimittäjä tai n</th><th class="num">Puuttuu</th></tr></thead><tbody>${general.map(r=>`<tr><td>${r[0]}</td><td class="num"><b>${r[1]}</b></td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join('')}</tbody></table>`;
+ const rows=profile.items.map(([label,key])=>{const m=metricFor(sub,key,profile.kind);return `<tr><td>${label}</td><td class="num"><b>${percent(m.k,m.n)}</b></td><td class="num">${m.k}/${m.n}</td><td class="num">${m.miss}</td></tr>`}).join('');
+ $('qualityTable').innerHTML=`<table class="table-flat"><thead><tr><th>Tautiin liittyvä komplikaatio</th><th class="num">Osuus</th><th class="num">Potilaat / nimittäjä</th><th class="num">Puuttuu</th></tr></thead><tbody>${rows||'<tr><td colspan="4">Ei havaintoja</td></tr>'}</tbody></table>`;
+ $('qualityNote').textContent=endo?'Endoskooppiset välittömät komplikaatiot. Muu vakavuus- tai hoitoaikatieto merkitään puuttuvaksi, ei nollaksi.':`Komplikaatiot: 30 vrk. ${isCancer?'Syöpäkirurgia ja jälkirekonstruktio: CD ≥III ja CD ≥IV.':'Benigni kirurgia: CD ≥IIIb hallinnollisena reinterventioproksina.'} Hoitoaika ja sairaalaan paluu ovat synteettisiä esimerkkejä; todellinen saatavuus / aikaraja vahvistettava.`;
+}
+const benignShortLabels=new Map([[benignProcedures[0],'Palleatyrä'],[benignProcedures[1],'Hellerin myotomia'],[benignProcedures[2],'Zenker'],[benignProcedures[3],'Paikallinen poisto'],[benignProcedures[4],'Perforaation hoito'],[benignProcedures[5],'Jälkirekonstruktio']]);
+const stageNames={I:'cStage I',II:'cStage II',III:'cStage III',IV:'cStage IV'};
+const icdNames={'C15.0':'C15.0 · Kaulaosa','C15.3':'C15.3 · Yläkolmannes','C15.4':'C15.4 · Keskikolmannes','C15.5':'C15.5 · Alakolmannes','C15.9':'C15.9 · Määrittämätön','C16.0':'C16.0 · Cardia / GEJ'};
+const groupSets={
+ cancer:[['cstage','Kliininen stage (cStage)'],['icd','ICD-10 / kasvaimen sijainti'],['pstage','pStage · tuleva PAD (primaarileikatut)'],['ypstage','ypStage · tuleva PAD (neoadjuvantti)'],['none','Ei ryhmittelyä – koko tiimi']],
+ benign:[['procedure','Benignin toimenpideryhmä'],['diagnosisGroup','Benigni diagnoosiryhmä'],['icd','Benignin ICD-10-diagnoosi'],['none','Ei ryhmittelyä – kaikki valitut potilaat']],
+ endo:[['procedure','Endoskooppinen toimenpide'],['icd','ICD-10-diagnoosi'],['none','Ei ryhmittelyä – koko tiimi']]
+};
+// Muistetaan ryhmittely erikseen syövälle, benignille kirurgialle ja endoskopialle.
+const survivalGroupChoices={cancer:'cstage',benign:'procedure',endo:'procedure'};
+function updateSurvivalControls(){
+ const kind=$('survivalCohort').value;
+ $('benignFocusField').hidden=kind!=='benign';
+ $('benignDxField').hidden=kind!=='benign';
+ $('benignICDField').hidden=kind!=='benign';
+ $('benignOutcomeField').hidden=kind!=='benign';
+ $('benignMethodHelp').hidden=kind!=='benign';
+ const opts=groupSets[kind], target=survivalGroupChoices[kind];
+ $('groupBy').innerHTML=opts.map(([value,label])=>`<option value="${value}">${label}</option>`).join('');
+ $('groupBy').value=opts.some(x=>x[0]===target)?target:opts[0][0];
+}
+
+function survivalBase(a){
+ const kind=$('survivalCohort').value,groupBy=$('groupBy').value;
+ let selected=a.filter(p=>p.kind===kind);
+ if(kind==='benign'){
+  if($('benignFocus').value)selected=selected.filter(p=>p.procedure===$('benignFocus').value);
+  if($('benignDx').value)selected=selected.filter(p=>p.diagnosisGroup===$('benignDx').value);
+  if($('benignICD').value)selected=selected.filter(p=>p.icd===$('benignICD').value);
+ }
+ let indexed=firstIndex(selected);
+ const beforeTreatment=indexed.length;
+ if(kind==='cancer'&&groupBy==='pstage')indexed=indexed.filter(p=>p.neo==='Ei annettu');
+ if(kind==='cancer'&&groupBy==='ypstage')indexed=indexed.filter(p=>p.neo!==null&&p.neo!=='Ei annettu');
+ return {rows:indexed,excludedByTreatment:beforeTreatment-indexed.length};
+}
+function makeGroups(a){
+ const kind=$('survivalCohort').value,groupBy=$('groupBy').value;
+ const base=survivalBase(a).rows;
+ const firstReint=kind==='benign'&&$('benignOutcome').value==='firstReint';
+ const calc=rows=>firstReint?firstReintSeries(rows):kmSeries(rows);
+ if(groupBy==='none')return base.length?[{id:'all',name:'Koko valittu joukko',rows:base,km:calc(base),color:colors[0]}]:[];
+ const getValue=x=>x[groupBy];
+ const order=groupBy==='cstage'||groupBy==='pstage'||groupBy==='ypstage'?['I','II','III','IV']:
+ groupBy==='icd'&&kind==='cancer'&&$('compareSet').value==='focus'?['C15.0','C15.4','C15.5']:
+ [...new Set(base.map(getValue).filter(Boolean))].sort((x,y)=>String(x).localeCompare(String(y),'fi'));
+ const prefix=groupBy==='cstage'?'cStage ':groupBy==='pstage'?'pStage ':groupBy==='ypstage'?'ypStage ':'';
+ const lbl=v=>groupBy==='icd'?icdNames[v]||v:groupBy==='procedure'&&kind==='benign'?(benignShortLabels.get(v)||v):groupBy==='procedure'?v:prefix+v;
+ const groups=order.map((v,i)=>({id:v,name:lbl(v),rows:base.filter(x=>getValue(x)===v),color:colors[i%colors.length]})).filter(x=>x.rows.length);
+ if($('includeMissing').checked){const missing=base.filter(x=>!getValue(x));if(missing.length)groups.push({id:'missing',name:groupBy+' puuttuu',rows:missing,color:'#98a5a7'});}
+ return groups.map(g=>({...g,km:calc(g.rows)}));
+}
+// Aalen–Johansen / cumulative incidence of FIRST reintervention: death is a competing event.
+// We plot 1 − CIF (no recorded reintervention before time t), NOT Kaplan–Meier censoring deaths.
+function firstReintSeries(rows){
+ const indexed=firstIndex(rows);
+ const rec=indexed.map(p=>{
+  if(!p.reintSourceComplete)return null;
+  const last=p.deathDate||p.lastVerifiedAliveDate;
+  if(!last||last<p.opDate)return null;
+  const events=eligibleReintEvents(p).filter(e=>e.date<=last);
+  const first=events[0];
+  return {t:diffDays(p.opDate,first?.date||last)/365.25*12,e:first?'ri':p.deathDate?'death':'censor'};
+ }).filter(Boolean).sort((x,y)=>x.t-y.t);
+ let n=rec.length,risk=n,withoutCompetingEvents=1,F=0,points=[{t:0,s:1}],i=0;
+ while(i<n){
+  const t=rec[i].t;let ri=0,death=0,censor=0;
+  while(i<n&&Math.abs(rec[i].t-t)<1e-8){
+   if(rec[i].e==='ri')ri++;
+   else if(rec[i].e==='death')death++;
+   else censor++;
+   i++;
+  }
+  if(risk>0&&(ri||death)){
+   F+=withoutCompetingEvents*ri/risk;
+   withoutCompetingEvents*=1-(ri+death)/risk;
+   if(ri)points.push({t,s:Math.max(0,1-F)});
+  }
+  risk-=(ri+death+censor);
+ }
+ const atRisk=[0,12,24,36,48,60].map(m=>rec.filter(x=>x.t>=m).length);
+ return {points,atRisk,n,reinterventions:rec.filter(x=>x.e==='ri').length,deaths:rec.filter(x=>x.e==='death').length,max:n?rec.at(-1).t:0,missing:indexed.length-n};
+}
+function drawKM(groups){
+ const el=$('kmCanvas'),ctx=el.getContext('2d');const w=Math.max(300,Math.round(el.clientWidth)),h=Math.max(260,Math.round(el.clientHeight)),scale=Math.min(2,window.devicePixelRatio||1);el.width=w*scale;el.height=h*scale;ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
+ const box={l:49,r:14,t:24,b:35},xm=m=>box.l+Math.min(60,m)/60*(w-box.l-box.r),ys=p=>box.t+(1-p)*(h-box.t-box.b);
+ ctx.font='11px system-ui';ctx.textAlign='right';ctx.strokeStyle='#e2eae8';ctx.lineWidth=1;ctx.fillStyle='#627a80';
+ for(let n=0;n<=5;n++){const v=n/5,y=ys(v);ctx.beginPath();ctx.moveTo(box.l,y);ctx.lineTo(w-box.r,y);ctx.stroke();ctx.fillText(`${Math.round(v*100)} %`,box.l-7,y+4)}
+ ctx.textAlign='center';for(let n=0;n<=5;n++)ctx.fillText(n.toString(),xm(n*12),h-18);ctx.fillText('Vuotta indeksitoimenpiteestä',w/2,h-3);
+ for(const x of groups){ctx.strokeStyle=x.color;ctx.lineWidth=2.6;ctx.beginPath();let prev=1;ctx.moveTo(xm(0),ys(1));for(const p of x.km.points.slice(1)){if(p.t>60)break;ctx.lineTo(xm(p.t),ys(prev));ctx.lineTo(xm(p.t),ys(p.s));prev=p.s;}ctx.lineTo(xm(Math.min(60,x.km.max)),ys(prev));ctx.stroke();}
+ if(!groups.length){ctx.fillStyle='#607a80';ctx.textAlign='center';ctx.fillText('Ei havaintoja valitulla ryhmittelyllä',w/2,h/2);}
+}
+function renderSurvival(a){
+ const kind=$('survivalCohort').value,mode=$('groupBy').value;
+ const reint=kind==='benign'&&$('benignOutcome').value==='firstReint';
+ const {rows:indexed,excludedByTreatment}=survivalBase(a);
+ const whole=reint?firstReintSeries(indexed):kmSeries(indexed);
+ const groupMode=$('groupBy').value;
+ $('compareField').hidden=groupMode!=='icd'||kind!=='cancer';
+ $('repeatEventsInfo').hidden=kind!=='benign';
+ $('survivalTitle').textContent=reint?'Benigni kirurgia – ensimmäisen reintervention ennuste':`Kaplan–Meier – ${kind==='cancer'?'syöpäkirurgian':kind==='benign'?'benignin kirurgian':'endoskopian'} elossaolo`; 
+ $('survivalSubtitle').textContent=reint?'Aika indeksileikkauksesta ensimmäiseen validoitua koodia vastaavaan toimenpiteeseen. Kuolema on kilpaileva tapahtuma; käyrässä 1 − kumulatiivinen ilmaantuvuus (CIF).':'Aika ensimmäisestä rajauksen indeksitoimenpiteestä kirjattuun kuolemaan tai poimintapäivään. Kuolemattomat oletetaan elossa poimintapäivänä; tämä on hallinnollinen malli.';
+ $('analysisCaution').textContent=reint?'Myöhemmät, samaan hoitoon liittyvät toimenpidekoodit; suunnitellut ja asiaan liittymättömät toimenpiteet pois. Kuolema kilpailee reintervention kanssa. CD ≥IIIb ei ole pitkäaikaisen reintervention tapahtumatunniste. Käyrä on 1 − CIF, ei Kaplan–Meier.':groupMode==='pstage'||groupMode==='ypstage'?'PAD-pohjainen patologinen stage on tässä vain synteettinen esimerkki. Primaarileikatut ja neoadjuvanttihoidetut eivät kuulu samaan stage-ryhmittelyyn.':'Vertailu on kuvaileva. Komplikaatiot ja operatööri ovat lisäsuodattimia; tulokset eivät ole riskivakioituja.';
+ const validField=groupMode==='none'?indexed.length:indexed.filter(p=>p[groupMode]!==null&&p[groupMode]!==undefined&&p[groupMode]!=='').length;
+ const missingField=indexed.length-validField;
+ $('groupCoverage').textContent=groupMode==='none'?'Kaikki valitun kohortin potilaat':`${$('groupBy').selectedOptions[0]?.textContent||groupMode}: ${validField}/${indexed.length} kirjattu · puuttuu ${missingField}${excludedByTreatment?' · toinen hoitopolku rajattu '+excludedByTreatment:''}`;
+ const groups=makeGroups(a);
+ const pct=whole.n?percent(validField,indexed.length):'—';
+ const sourceCoverage=reint?`${whole.n}/${indexed.length}; koodilinkitys puuttuu ${whole.missing}`:`${validField}/${indexed.length}; puuttuu ${missingField}`;
+ renderKpis('survivalKpis',reint?[
+  ['Indeksipotilaita',fmt(indexed.length),'Yksi potilas / indeksileikkaus'],
+  ['1 v: ensimmäinen reinterventio',fmtProb(kmAt(whole,12)===null?null:1-kmAt(whole,12)),'Kumulatiivinen ilmaantuvuus (CIF)'],
+  ['3 v: ensimmäinen reinterventio',fmtProb(kmAt(whole,36)===null?null:1-kmAt(whole,36)),'Kumulatiivinen ilmaantuvuus (CIF)'],
+  ['Koodiseurannan kattavuus',percent(whole.n,indexed.length),sourceCoverage]
+ ]:[
+  ['Potilaita',fmt(indexed.length),'Yksi potilas / indeksitoimenpide'],
+  ['1 / 3 / 5 vuoden OS', [12,36,60].map(t=>fmtProb(kmAt(whole,t))).join(' / '),'Kaplan–Meier · rekisteröity elossaolo'],
+  ['Ryhmittelyn kattavuus',pct,sourceCoverage],
+  ['Kuolemia',fmt(whole.deaths),`${whole.n} seurattua potilasta; puuttuu ${whole.missing}`]
+ ]);
+ $('benignCifSummary').hidden=!reint;
+ if(reint){
+  const at=(m)=>{const remaining=kmAt(whole,m);return remaining===null?'—':fmtProb(1-remaining)};
+  $('benignCifSummary').innerHTML=`<strong>Kumulatiivinen ensimmäisen reintervention todennäköisyys:</strong> 1 v ${at(12)} · 3 v ${at(36)} · 5 v ${at(60)}. <strong>Havaittuja ensimmäisiä reinterventioita ${whole.reinterventions}/${whole.n}</strong>; ennen reinterventiota kuolleita ${whole.deaths}. Käyrä näyttää 1 − CIF, joten pieni arvo tarkoittaa suurta reinterventioiden kertymää. Ei sama kuin kaikkien uusintatoimenpiteiden määrä.`;
+ }
+$('eventHeader').textContent=reint?'1. reinterventioita':'Kuolemia';
+ $('oneYearHeader').textContent=reint?'1 v ilman reinterventiota (1 − CIF)':'1 v KM (95 % LV)';
+ $('threeYearHeader').textContent=reint?'3 v ilman reinterventiota (1 − CIF)':'3 v KM';
+ $('fiveYearHeader').textContent=reint?'5 v ilman reinterventiota (1 − CIF)':'5 v KM';
+ const label=groupMode==='none'?'Koko valitun potilasjoukon ennuste':groupMode==='cstage'?'Kliininen levinneisyys':groupMode==='icd'?'ICD-10 / anatominen sijainti':groupMode==='diagnosisGroup'?'Benignin diagnoosiryhmä':groupMode==='pstage'?'Primaarileikattujen pStage (synteettinen PAD)':groupMode==='ypstage'?'Neoadjuvanttihoidettujen ypStage (synteettinen PAD)':'Toimenpidetyyppi';
+ const shown=groups.reduce((s,g)=>s+g.km.n,0),missing=indexed.length-shown;
+ $('explainGrouping').innerHTML=`<p>${label}</p><div class="metricline">Näytetyissä ryhmissä <strong>${fmt(shown)}</strong></div><div class="metricline">Muut / puuttuva tapahtumalähde <strong>${fmt(missing)}</strong></div><p>${reint?'Kuolemaa ei ole käsitelty tavanomaisena sensurointina.':'Ryhmät voivat erota potilasvalinnaltaan.'}</p>`;
+ $('kmLegend').innerHTML=groups.map(g=>`<span class="legend-item"><i class="swatch" style="background:${g.color}"></i>${g.name} (n=${g.km.n})</span>`).join('');
+ $('kmResults').innerHTML=groups.map(g=>{
+  const ci=reint?null:kmCI(g.km,12),one=kmAt(g.km,12),three=kmAt(g.km,36);
+  const count=reint?g.km.reinterventions:g.km.deaths;const five=kmAt(g.km,60);
+  return `<tr><td><span class="swatch" style="background:${g.color}"></span> ${g.name}</td><td class="num">${g.km.n}</td><td class="num">${count}</td><td class="num">${fmtProb(one)}${ci?` <small>(${fmtProb(ci[0])}–${fmtProb(ci[1])})</small>`:''}</td><td class="num">${fmtProb(three)}</td><td class="num">${fmtProb(five)}</td></tr>`;
+ }).join('')||'<tr><td colspan="6">Ei havaintoja valitussa vertailussa</td></tr>';
+ $('riskRows').innerHTML=groups.map(g=>`<tr><td>${g.name}</td>${g.km.atRisk.map(n=>`<td>${n}</td>`).join('')}</tr>`).join('');
+ $('kmNote').textContent=reint?`Ensimmäinen toimenpidekoodista validoitu reinterventio indeksileikkauksen jälkeen. Koodilinkityksen kattavuus ${whole.n}/${indexed.length}; puuttuvat eivät ole nollatapahtumia. Tapahtumakoodit ovat vain synteettisiä DEMO-koodeja, eivät vahvistettuja rekisterin/NCSP-koodeja. Kuolema kilpailevana tapahtumana. 1 − CIF ei tarkoita samalla elossa ja reinterventiotta olevien osuutta.`:`Kirjattu kuolinpäivä on tapahtuma; muilta oletetaan elossaolo ${REPORT_DATE} asti. Ryhmien ulkopuolella / puuttuvan tiedon vuoksi ${missing} potilasta. ${groupMode==='pstage'||groupMode==='ypstage'?'Patologiset stage-arvot tässä DEMOSSA synteettisiä, eivät nykyisestä rekisteristä saatavilla.':''} CD-lisäsuodatin on postoperatiivinen ja kuvaileva.`;
+ drawKM(groups);
+}
+function renderOncology(a){
+ const rows=firstIndex(a.filter(p=>p.kind==='cancer'));
+ const nr=rows.length;
+ const counted=(fn,pred)=>countMetric(rows,fn,pred);
+ const knownStage=counted(p=>p.cstage,x=>Boolean(x));
+ const r0=counted(p=>p.rstatus,x=>x==='R0');
+ const node16=counted(p=>p.nodes,x=>typeof x==='number'&&x>=16);
+ const km=kmSeries(rows);
+ const table=(heads,rr)=>`<table class="table-flat"><thead><tr>${heads.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rr.map(x=>`<tr>${x.map((v,i)=>`<td${i?' class="num"':''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ const dist=(field,values)=>values.map(k=>[k,rows.filter(p=>(p[field]??'Puuttuu')===k).length,percent(rows.filter(p=>(p[field]??'Puuttuu')===k).length,nr)]);
+ const histKnown=rows.filter(p=>p.histology!==null).length;
+ const nodeMedian=medianSafe(rows.map(p=>p.nodes));const positiveMedian=medianSafe(rows.map(p=>p.positiveNodes));
+ const responseKnown=rows.filter(p=>p.neo!=='Ei annettu'&&p.response&&p.response!=='Ei sovellu').length;
+ renderKpis('oncologyKpis',[
+  ['Syöpäleikattuja',fmt(nr),'Yksi potilas / indeksileikkaus'],
+  ['cStage kirjattu',percent(knownStage.k,nr),`${knownStage.k}/${nr}; puuttuu ${nr-knownStage.k}`],
+  ['R0 (PAD-demo)',percent(r0.k,r0.n),`${r0.k}/${r0.n}; puuttuu ${r0.miss}`],
+  ['≥16 imusolmuketta (PAD-demo)',percent(node16.k,node16.n),metricText(node16)],
+  ['1 / 3 / 5 v OS (KM)',[12,36,60].map(t=>fmtProb(kmAt(km,t))).join(' / '),`n=${km.n}; kuolemia ${km.deaths}`]
+ ]);
+ const clin=[['cStage I',...(() => {let k=rows.filter(p=>p.cstage==='I').length;return[k,percent(k,nr)]})()],['cStage II',rows.filter(p=>p.cstage==='II').length,percent(rows.filter(p=>p.cstage==='II').length,nr)],['cStage III',rows.filter(p=>p.cstage==='III').length,percent(rows.filter(p=>p.cstage==='III').length,nr)],['cStage IV',rows.filter(p=>p.cstage==='IV').length,percent(rows.filter(p=>p.cstage==='IV').length,nr)],['Puuttuva',nr-knownStage.k,percent(nr-knownStage.k,nr)]];
+ const clinParts=['cT','cN','cM'].map(f=>[f,rows.filter(p=>p[f]!==null&&p[f]!==undefined).length,percent(rows.filter(p=>p[f]!==null&&p[f]!==undefined).length,nr)]);
+ $('clinicalStageTable').innerHTML=table(['Luokka','n','Osuus'],clin)+`<p class="small">cT/cN/cM-kattavuus (synt.): ${clinParts.map(r=>`${r[0]} ${r[1]}/${nr}`).join(' · ')}</p>`;
+ const treats=['Ei annettu','Toteutunut','Keskeytynyt','Puuttuu'];
+ $('treatmentTable').innerHTML=table(['Neoadjuvantti','n'],treats.map(k=>[k,rows.filter(p=>(p.neo??'Puuttuu')===k).length]))+'<p class="small">Hoitojen tarkempi erittely edellyttää yhtenäisiä hoitokoodistoja.</p>';
+ const p0=rows.filter(p=>p.neo==='Ei annettu'),yp=rows.filter(p=>p.neo!==null&&p.neo!=='Ei annettu');
+ $('pathStageTable').innerHTML=table(['Stage','Primaarileikatut p','Neoadjuvantti yp'],['I','II','III','IV','Puuttuu'].map(st=>[st,p0.filter(p=>(p.pstage??'Puuttuu')===st).length,yp.filter(p=>(p.ypstage??'Puuttuu')===st).length]));
+ const response=rows.filter(p=>p.neo!=='Ei annettu'&&p.neo!==null);
+ $('pathQualityTable').innerHTML=table(['Laatumittari','Tulos'],[
+ ['R0',`${r0.k}/${r0.n} (${percent(r0.k,r0.n)})`],
+ ['Imusolmukkeet: mediaani',`${nodeMedian.median===null?'—':nodeMedian.median} (n=${nodeMedian.n})`],
+ ['Positiiviset imusolmukkeet: mediaani',`${positiveMedian.median===null?'—':positiveMedian.median} (n=${positiveMedian.n})`],
+ ['Histologia saatavissa',`${histKnown}/${nr}`],
+ ['Histologinen hoitovaste saatavissa',`${responseKnown}/${response.length}`],
+ ['Proksimaalinen / distaalinen / CRM-marginaali',`${rows.filter(p=>p.proxMargin!==null).length} / ${rows.filter(p=>p.distMargin!==null).length} / ${rows.filter(p=>p.crmMargin!==null).length} kirjattu`]
+ ]);
+}
+let active='survival';
+function renderScope(a){const patients=new Set(a.map(p=>p.patientId)).size;$('globalCount').textContent=`${fmt(a.length)} toimenpidettä / ${fmt(patients)} potilasta`;$('globalMissing').textContent=`ICD-10 kirjattu ${fmt(a.filter(p=>p.icd).length)}/${fmt(a.length)}`;$('scope').textContent=active==='survival'?'Koko tiimi · elossaolo / ensimmäinen reinterventio':active==='safety'?'Tautispesifinen turvallisuus · 30 vrk':active==='oncology'?'Syövän hoitopolku · PAD-vaiheen erittely':'Toimenpidemäärät · yksi yhdistetty koonti';const c=all.filter(p=>p.kind==='cancer');$('dataCoverage').textContent=`Synteettisen syöpäleikkauskohortin taustatietojen kattavuus: CCI ${c.filter(p=>p.cci!==null).length}/${c.length}, ASA ${c.filter(p=>p.asa!==null).length}/${c.length}. Historiallisesti vajaasti kirjattuja arvoja ei korvata arvauksilla. CD on leikkauksen jälkeinen muuttuja.`;}
+function render(){const a=cases();renderScope(a);if(active==='activity')renderActivity(a);else if(active==='safety')renderSafety(a);else if(active==='oncology')renderOncology(a);else renderSurvival(a)}
+function updateClinicalFilterVisibility(){const relevant=active==='oncology'||(active==='survival'&&$('survivalCohort').value==='cancer')||(active==='safety'&&$('qualityGroup').value==='cancer');$('histologyField').hidden=!relevant;$('stageField').hidden=!relevant;if(!relevant){$('histologyFilter').value='';$('stageFilter').value='';}}
+function showTab(tab){active=tab;updateClinicalFilterVisibility();$$('[data-tab]').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});$$('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==tab);render();}
+for(const tab of $$('[data-tab]'))tab.addEventListener('click',()=>showTab(tab.dataset.tab));
+for(const f of filterIds)$(f).addEventListener('change',render);
+for(const id of ['compareSet','includeMissing','benignOutcome'])$(id).addEventListener('change',render);
+$('groupBy').addEventListener('change',()=>{survivalGroupChoices[$('survivalCohort').value]=$('groupBy').value;render()});
+for(const [own,global] of [['benignFocus','procedure'],['benignDx','diagnosisGroup'],['benignICD','icd']]){
+ $(own).addEventListener('change',()=>{if($(own).value)$(global).value='';render()});
+}
+$('qualityGroup').addEventListener('change',()=>{updateClinicalFilterVisibility();render()});
+$('survivalCohort').addEventListener('change',()=>{
+  const kind=$('survivalCohort').value;
+  // Puhdistetaan eri kohortin ICD, diagnoosiryhmä, toimenpide ja leikkaustapa.
+  for(const field of ['icd','diagnosisGroup','procedure','approachFilter']){
+    const value=$(field).value;
+    if(value&&!all.some(p=>p.kind===kind&&p[field]===value))$(field).value='';
+  }
+  if(kind==='endo')$('cdFilter').value='';
+  updateSurvivalControls();updateClinicalFilterVisibility();render();
+});
+$('moreFilters').addEventListener('click',()=>{const x=$('extraFilters');x.hidden=!x.hidden;$('moreFilters').setAttribute('aria-expanded',String(!x.hidden));$('moreFilters').textContent=x.hidden?'Lisäsuodattimet':'Piilota lisäsuodattimet'});
+$('clear').addEventListener('click',()=>{for(const f of filterIds)$(f).value='';for(const f of ['benignFocus','benignDx','benignICD'])$(f).value='';$('includeMissing').checked=false;render()});
+function exportCsv(){
+ const a=cases(),q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+ const rows=[['Thoraxkirurgian laaturekisterit · SYNTEETTINEN DEMO'],['Raportti',active],['Poiminta',REPORT_DATE],['Toimenpiteitä rajauksessa',a.length],['Potilaita rajauksessa',new Set(a.map(p=>p.patientId)).size],[],['Suodatin','Valinta'],...filterIds.filter(f=>$(f).value).map(f=>[f,$(f).value]),[],['Mittari','Osoittaja / arvo','Nimittäjä','Puuttuu','Lisätieto']];
+ if(active==='activity'){for(const kind of ['cancer','benign','endo'])rows.push([kind,a.filter(p=>p.kind===kind).length]);}
+ if(active==='safety'){const pr=qualityProfiles.find(x=>x.id===$('qualityGroup').value),sub=a.filter(x=>x.kind===pr.kind&&(!pr.proc||x.procedure===pr.proc));rows.push(['Toimenpideryhmä',pr.label]);for(const [label,pred] of [['CD ≥III',isSevere],['CD ≥IV',isIVPlus]]){const m=countMetric(sub,p=>p.cd,pred);rows.push([label,m.k,m.n,m.miss,percent(m.k,m.n)])}const readm=countMetric(sub,p=>p.readmission);rows.push(['Sairaalaan paluu (aikaraja tarkistettava)',readm.k,readm.n,readm.miss]);const los=medianSafe(sub.map(p=>p.losDays));rows.push(['Hoitoaika median vrk',los.median,los.n,sub.length-los.n]);if(pr.kind!=='endo'){const severity=metricFor(sub,pr.id==='cancer'||pr.id==='recon'?'cdIII':'cdIIIb',pr.kind);rows.push(['CD',''+severity.k,severity.n,severity.miss,percent(severity.k,severity.n)]);for(const days of [30,90]){const m=knownMortality(sub,days);rows.push([days+' vrk kuolleisuus',m.k,m.n,m.miss,percent(m.k,m.n)])}}for(const [name,key] of pr.items){const m=metricFor(sub,key,pr.kind);rows.push([name,m.k,m.n,m.miss,percent(m.k,m.n)])}}
+ if(active==='oncology'){const op=a.filter(p=>p.kind==='cancer');const km=kmSeries(op);rows.push(['Syöpäleikattuja',op.length]);for(const year of [1,3,5])rows.push([year+' vuoden OS',fmtProb(kmAt(km,year*12)),km.n,km.missing,'Hallinnollinen kuolintieto']);for(const label of ['I','II','III','IV'])rows.push(['cStage '+label,op.filter(x=>x.cstage===label).length]);const r0=countMetric(op,x=>x.rstatus,y=>y==='R0');rows.push(['R0 / PAD DEMO',r0.k,r0.n,r0.miss]);}
+ if(active==='survival'){const indexed=survivalBase(a).rows,reint=$('survivalCohort').value==='benign'&&$('benignOutcome').value==='firstReint',groups=makeGroups(a),whole=reint?firstReintSeries(indexed):kmSeries(indexed);rows.push(['Kohortti',$('survivalCohort').selectedOptions[0].text],['Mittari',reint?'1 − CIF (ensimmäinen reinterventio)':'OS Kaplan–Meier'],['Ryhmittely',$('groupBy').selectedOptions[0].text],['Benigni toimenpide',$('benignFocus').value||'Kaikki'],['Benigni diagnoosiryhmä',$('benignDx').value||'Kaikki'],['Benigni ICD-10',$('benignICD').value||'Kaikki'],['1 vuoden tulos',fmtProb(kmAt(whole,12)),whole.n,whole.missing]);for(const g of groups){const ci=reint?null:kmCI(g.km,12);rows.push([g.name,fmtProb(kmAt(g.km,12)),g.km.n,g.km.missing,`${reint?'Ensimmäisiä reinterventioita '+g.km.reinterventions+'; kilpailevia kuolemia '+g.km.deaths:'Kuolemia '+g.km.deaths}; 95% LV ${ci?fmtProb(ci[0])+'–'+fmtProb(ci[1]):'ei saatavilla'}; 3v ${fmtProb(kmAt(g.km,36))}`]);rows.push(['Riskissä '+g.name,g.km.atRisk.join(','),'0,1,2,3,4,5 vuotta','',''])}if(reint){for(const m of [12,36,60])rows.push(['Ensimmäinen reinterventio CIF '+(m/12)+' v',kmAt(whole,m)===null?'—':fmtProb(1-kmAt(whole,m)),whole.n,whole.missing,'Kuolema kilpailevana tapahtumana; synteettinen koodiseuranta'])}}
+ const csv='\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`esofagus_synteettinen_${active}.csv`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+$('export').addEventListener('click',exportCsv);
+let resizeHandle;window.addEventListener('resize',()=>{clearTimeout(resizeHandle);resizeHandle=setTimeout(()=>{if(active==='survival')renderSurvival(cases())},120)});
+updateSurvivalControls();
+showTab('activity');
+window.THORAX_ESOFAGUS_TEST={cases,groups:()=>makeGroups(cases()),kmSeries,firstReintSeries,survivalBase,eligibleReintEvents,active:()=>active,qualityProfiles};
+
+</script>
+</body>
+</html>
